@@ -44,7 +44,7 @@ jobs:
                 include:
                     -   ibexa_version: 5.*
                         php: 8.3
-                        node: 22.x
+                        node: 24.x
         env:
             CACHE_POOL: cache.redis
             DATABASE_URL: mysql://root:root@127.0.0.1:3306/db_test
