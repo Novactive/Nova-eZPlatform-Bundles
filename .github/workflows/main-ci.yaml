@@ -44,7 +44,7 @@ jobs:
                 include:
                     -   ibexa_version: 5.*
                         php: 8.3
-                        node: 22.x
+                        node: 24.x
         env:
             CACHE_POOL: cache.redis
             DATABASE_URL: mysql://root:root@127.0.0.1:3306/db_test
@@ -84,7 +84,7 @@ jobs:
             -   name: Install Symfony Server
                 run: |
                     wget https://get.symfony.com/cli/installer -O - | bash
-                    mv /home/runner/.symfony5/bin/symfony /usr/local/bin/symfony
+                    mv "/home/runner/.config/symfony-cli/bin/symfony" /usr/local/bin/symfony
                     symfony local:php:list
 
             -   name: Get Composer Cache Directory
