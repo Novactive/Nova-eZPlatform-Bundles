@@ -84,7 +84,7 @@ jobs:
             -   name: Install Symfony Server
                 run: |
                     wget https://get.symfony.com/cli/installer -O - | bash
-                    mv /home/runner/.symfony5/bin/symfony /usr/local/bin/symfony
+                    mv "/home/runner/.config/symfony-cli/bin/symfony" /usr/local/bin/symfony
                     symfony local:php:list
 
             -   name: Get Composer Cache Directory
