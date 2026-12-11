@@ -8,6 +8,7 @@ use AlmaviaCX\Bundle\IbexaImportExport\AdminUi\Menu\Event\ConfigureMenuEvent;
 use Craue\FormFlowBundle\Form\FormFlow;
 use Ibexa\Contracts\AdminUi\Menu\AbstractBuilder;
 use Ibexa\Contracts\Core\Repository\Exceptions as ApiExceptions;
+use InvalidArgumentException;
 use JMS\TranslationBundle\Model\Message;
 use JMS\TranslationBundle\Translation\TranslationContainerInterface;
 use Knp\Menu\ItemInterface;
@@ -27,9 +28,9 @@ class JobCreateRightSidebarBuilder extends AbstractBuilder implements Translatio
     }
 
     /**
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      * @throws ApiExceptions\BadStateException
-     * @throws \InvalidArgumentException
+     * @throws InvalidArgumentException
      */
     public function createStructure(array $options): ItemInterface
     {

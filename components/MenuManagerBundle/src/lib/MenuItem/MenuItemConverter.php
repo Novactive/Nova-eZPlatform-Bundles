@@ -12,9 +12,11 @@
 
 namespace Novactive\EzMenuManager\MenuItem;
 
+use ArrayAccess;
 use Novactive\EzMenuManager\Exception\MenuItemTypeNotFoundException;
 use Novactive\EzMenuManager\Exception\UnexpectedTypeException;
 use Novactive\EzMenuManagerBundle\Entity\MenuItem;
+use Traversable;
 
 class MenuItemConverter
 {
@@ -54,7 +56,7 @@ class MenuItemConverter
      */
     public function toHashArray($menuItems): array
     {
-        if (!is_array($menuItems) && !($menuItems instanceof \Traversable && $menuItems instanceof \ArrayAccess)) {
+        if (!is_array($menuItems) && !($menuItems instanceof Traversable && $menuItems instanceof ArrayAccess)) {
             throw new UnexpectedTypeException($menuItems, 'array or (\Traversable and \ArrayAccess)');
         }
         $hash = [];
@@ -80,9 +82,9 @@ class MenuItemConverter
             if ($menuItem) {
                 $menuItems[$hashItem['id']] = $menuItem;
                 if (
-                    !$menuItem->getParent()
-                    && 0 === strpos($hashItem['parentId'], '_')
-                    && ($parent = $menuItems[$hashItem['parentId']] ?? null)
+                    !$menuItem->getParent() &&
+                    0 === strpos($hashItem['parentId'], '_') &&
+                    ($parent = $menuItems[$hashItem['parentId']] ?? null)
                 ) {
                     $parent->addChildren($menuItem);
                 }

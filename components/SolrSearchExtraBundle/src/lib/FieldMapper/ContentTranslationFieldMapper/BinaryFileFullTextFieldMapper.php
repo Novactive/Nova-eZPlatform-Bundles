@@ -84,8 +84,8 @@ class BinaryFileFullTextFieldMapper extends ContentTranslationFieldMapper
 
         foreach ($content->fields as $field) {
             if (
-                $field->languageCode !== $languageCode
-                 || !in_array($field->type, $this->binaryFileFieldTypeIdentifiers)
+                $field->languageCode !== $languageCode ||
+                 !in_array($field->type, $this->binaryFileFieldTypeIdentifiers)
             ) {
                 continue;
             }

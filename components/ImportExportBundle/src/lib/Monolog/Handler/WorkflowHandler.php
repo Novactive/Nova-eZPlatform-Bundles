@@ -127,10 +127,10 @@ class WorkflowHandler extends AbstractProcessingHandler
     /**
      * @param string|int $level Logging level value or name
      *
-     * @return bool
      *
-     * @psalm-param callable(Record, int): mixed $predicate
      * @phpstan-param Level|LevelName|LogLevel::* $level
+     * @psalm-param callable(Record, int): mixed $predicate
+     * @return bool
      */
     public function hasRecordThatPasses(callable $predicate, $level)
     {

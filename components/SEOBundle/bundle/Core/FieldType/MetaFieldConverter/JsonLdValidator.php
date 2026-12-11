@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 namespace Novactive\Bundle\eZSEOBundle\Core\FieldType\MetaFieldConverter;
 
+use JsonException;
+
 /**
  * Checks that a JSON-LD meta value is valid JSON (object or array).
  * Empty values are valid (nothing is rendered).
@@ -34,7 +36,7 @@ class JsonLdValidator
 
         try {
             $decoded = json_decode($value, true, 512, JSON_THROW_ON_ERROR);
-        } catch (\JsonException $e) {
+        } catch (JsonException $e) {
             return $e->getMessage();
         }
 
@@ -46,7 +48,7 @@ class JsonLdValidator
     }
 
     /**
-     * True when the value is valid JSON but lacks @context or @type (non-blocking warning).
+     * True when the value is valid JSON but lacks @context or @var (non-blocking warning).
      */
     public static function hasMissingKeys(?string $value): bool
     {
