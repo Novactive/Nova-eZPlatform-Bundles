@@ -36,7 +36,7 @@ class Configuration extends SAConfiguration
                 ->prototype('array')
                     ->children()
                         ->scalarNode('label')->isRequired()->end()
-                        ->enumNode('type')->values(['boolean', 'text', 'select'])->defaultValue('text')->end()
+                        ->enumNode('type')->values(['boolean', 'text', 'select', 'jsonld'])->defaultValue('text')->end()
                         ->arrayNode('params')
                             ->prototype('variable')->end()
                         ->end()

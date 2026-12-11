@@ -7,7 +7,11 @@
             <li class="ez-field meta-value">
                 {% set default_value = nova_ezseo.fieldtype_metas[meta.name] %}
                 <b>{{ default_value.label }}:</b>
-                {{ meta.isEmpty() ? default_value.default_pattern|raw|escape : meta.content }}
+                {% if meta.fieldType == 'jsonld' %}
+                    <code>{{ meta.content|length > 120 ? meta.content|slice(0, 120) ~ '…' : meta.content }}</code>
+                {% else %}
+                    {{ meta.isEmpty() ? default_value.default_pattern|raw|escape : meta.content }}
+                {% endif %}
             </li>
         {% endif %}
     {% endfor %}

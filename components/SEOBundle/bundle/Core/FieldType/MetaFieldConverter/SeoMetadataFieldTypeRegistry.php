@@ -12,7 +12,7 @@
 
 namespace Novactive\Bundle\eZSEOBundle\Core\FieldType\MetaFieldConverter;
 
-use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
+use Novactive\Bundle\eZSEOBundle\Core\MetasConfig;
 use Symfony\Component\Form\FormBuilderInterface;
 
 class SeoMetadataFieldTypeRegistry
@@ -20,8 +20,7 @@ class SeoMetadataFieldTypeRegistry
     /** @var SeoMetadataFieldTypeInterface[] */
     protected $metaFieldTypes;
 
-    /** @var ConfigResolverInterface */
-    protected $configResolver;
+    protected MetasConfig $metasConfig;
 
     /**
      * SeoMetadataFieldTypeRegistry constructor.
@@ -38,9 +37,9 @@ class SeoMetadataFieldTypeRegistry
     /**
      * @required
      */
-    public function setConfigResolver(ConfigResolverInterface $configResolver): void
+    public function setMetasConfig(MetasConfig $metasConfig): void
     {
-        $this->configResolver = $configResolver;
+        $this->metasConfig = $metasConfig;
     }
 
     public function addMetaFieldType(SeoMetadataFieldTypeInterface $metaFieldType): void
@@ -50,15 +49,12 @@ class SeoMetadataFieldTypeRegistry
 
     public function fromHash($hash): array
     {
-        $metasConfig = $this->configResolver->getParameter('fieldtype_metas', 'nova_ezseo');
-
         $metas = [];
         foreach ($hash as $hashItem) {
             if (!is_array($hashItem)) {
                 continue;
             }
-            $fieldConfig = $metasConfig[$hashItem['meta_name']] ?? null;
-            $fieldType = $fieldConfig['type'] ?? SeoMetadataDefaultFieldType::IDENTIFIER;
+            $fieldType = $this->metasConfig->getFieldType($hashItem['meta_name']);
             foreach ($this->metaFieldTypes as $metaFieldType) {
                 if (!$metaFieldType->support($fieldType)) {
                     continue;

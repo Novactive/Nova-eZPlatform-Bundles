@@ -22,9 +22,11 @@ use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\Base\Exceptions\InvalidArgumentType;
 use Ibexa\Core\MVC\Symfony\Locale\LocaleConverterInterface as LocaleConverter;
 use Novactive\Bundle\eZSEOBundle\Core\CustomFallbackInterface;
+use Novactive\Bundle\eZSEOBundle\Core\FieldType\MetaFieldConverter\JsonLdValidator;
 use Novactive\Bundle\eZSEOBundle\Core\FieldType\Metas\Value as MetasFieldValue;
 use Novactive\Bundle\eZSEOBundle\Core\Meta;
 use Novactive\Bundle\eZSEOBundle\Core\MetaNameSchema;
+use Novactive\Bundle\eZSEOBundle\Core\MetasConfig;
 use Twig\Extension\AbstractExtension;
 use Twig\Extension\GlobalsInterface;
 use Twig\TwigFilter;
@@ -66,16 +68,20 @@ class NovaeZSEOExtension extends AbstractExtension implements GlobalsInterface
      */
     protected $customFallBackService;
 
+    protected MetasConfig $metasConfig;
+
     public function __construct(
         Repository $repository,
         MetaNameSchema $nameSchema,
         ConfigResolverInterface $configResolver,
-        LocaleConverter $localeConverter
+        LocaleConverter $localeConverter,
+        MetasConfig $metasConfig
     ) {
         $this->metaNameSchema = $nameSchema;
         $this->ibexaRepository = $repository;
         $this->configResolver = $configResolver;
         $this->localeConverter = $localeConverter;
+        $this->metasConfig = $metasConfig;
     }
 
     public function setCustomFallbackService(CustomFallbackInterface $service)
@@ -89,7 +95,16 @@ class NovaeZSEOExtension extends AbstractExtension implements GlobalsInterface
             new TwigFilter('compute_novaseometas', [$this, 'computeMetas']),
             new TwigFilter('getposixlocale_novaseometas', [$this, 'getPosixLocale']),
             new TwigFilter('fallback_novaseometas', [$this, 'getFallbackedMetaContent']),
+            new TwigFilter('jsonld_novaseometas', [$this, 'getSafeJsonLd'], ['is_safe' => ['html']]),
         ];
+    }
+
+    /**
+     * Re-encodes a JSON-LD value so it is safe inside a <script> block ('' when empty or invalid).
+     */
+    public function getSafeJsonLd(?string $value): string
+    {
+        return JsonLdValidator::toSafeJson($value);
     }
 
     public function getPosixLocale(string $ibexaLocale): ?string
@@ -165,7 +180,7 @@ class NovaeZSEOExtension extends AbstractExtension implements GlobalsInterface
         }
 
         if ($metasFieldValue instanceof MetasFieldValue) {
-            $metasConfig = $this->configResolver->getParameter('fieldtype_metas', 'nova_ezseo');
+            $metasConfig = $this->metasConfig->getAll();
             // as the configuration is the last fallback we need to loop on it.
             foreach (array_keys($metasConfig) as $metaName) {
                 if ($metasFieldValue->nameExists($metaName)) {
@@ -204,7 +219,7 @@ class NovaeZSEOExtension extends AbstractExtension implements GlobalsInterface
     public function getGlobals(): array
     {
         $identifier = $this->configResolver->getParameter('fieldtype_metas_identifier', 'nova_ezseo');
-        $fieldtypeMetas = $this->configResolver->getParameter('fieldtype_metas', 'nova_ezseo');
+        $fieldtypeMetas = $this->metasConfig->getAll();
         $metas = $this->configResolver->getParameter('default_metas', 'nova_ezseo');
         $links = $this->configResolver->getParameter('default_links', 'nova_ezseo');
         $gatracker = $this->configResolver->getParameter('google_gatracker', 'nova_ezseo');
