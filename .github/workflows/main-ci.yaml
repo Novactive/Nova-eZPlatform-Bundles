@@ -12,7 +12,7 @@ jobs:
             -   name: Setup PHP
                 uses: shivammathur/setup-php@master
                 with:
-                    php-version: 7.4
+                    php-version: 8.3
                 id: php
 
             -   name: Install dependencies
@@ -85,7 +85,7 @@ jobs:
             -   name: Install Symfony Server
                 run: |
                     wget https://get.symfony.com/cli/installer -O - | bash
-                    mv /home/runner/.symfony5/bin/symfony /usr/local/bin/symfony
+                    mv "/home/runner/.config/symfony-cli/bin/symfony" /usr/local/bin/symfony
                     symfony local:php:list
 
             -   name: Get Composer Cache Directory
@@ -107,7 +107,10 @@ jobs:
                     composer create-project "ibexa/oss-skeleton:${{ matrix.ibexa_version }}" --prefer-dist --no-progress --no-interaction ibexa
                     mkdir -p ibexa/node_modules && ln -s ibexa/node_modules
                     cd ibexa
-                    composer require --dev -W phpunit/phpunit:^9.5 --no-scripts
+                    
+                    APP_SECRET=$(openssl rand -hex 32)
+                    echo "APP_SECRET=$APP_SECRET" >> .env.local
+        
                     php bin/console ibexa:install
                     php bin/console ibexa:graphql:generate-schema
                     yarn add --dev algoliasearch react react-collapsible react-dom react-instantsearch-dom
@@ -130,6 +133,7 @@ jobs:
                     cd ibexa
                     echo ::group::..:: Update Composer ::..
                     rm var/cache/prod -rf
+                    composer config minimum-stability dev
                     composer update
                     bin/console d:s:u --force
                     echo ::endgroup::
@@ -146,14 +150,11 @@ jobs:
             -   name: Test Web Server
                 run: curl -I http://127.0.0.1:8000 | grep "HTTP/1.1 200 OK"
 
-            -   name: Update PHP Unit
-                run: |
-                    composer update && composer require -W phpunit/phpunit:^9.5 symfony/phpunit-bridge:^5.3
-                    rm -f ibexa/config/packages/test/doctrine.yaml
-                    php vendor/bin/bdi detect drivers -v
-
             -   name: Components testing
                 run: |
+                    rm -f ibexa/config/packages/test/doctrine.yaml
+                    php vendor/bin/bdi detect drivers -v
+                    
                     for COMPONENT in `ls components`; do
                         if COMPONENT=${COMPONENT} bin/ci-should test; then
                             echo ::group::..:: ${COMPONENT} ::..
