@@ -21,6 +21,11 @@ final class LoginPantherTest extends PantherTestCase
     public function testAdminLogin(): void
     {
         $helper = new BrowserHelper($this->getPantherClient());
-        $this->logAdmin($helper);
+        $crawler = $this->logAdmin($helper);
+
+        $tab = '.ibexa-main-menu';
+        $crawler->filter($tab)->count();
+        $this->assertEquals(1, $crawler->filter($tab)->count());
+
     }
 }

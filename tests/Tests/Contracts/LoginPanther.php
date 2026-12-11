@@ -13,10 +13,11 @@ declare(strict_types=1);
 namespace Novactive\eZPlatform\Bundles\Tests\Contracts;
 
 use Novactive\eZPlatform\Bundles\Tests\BrowserHelper;
+use Symfony\Component\DomCrawler\Crawler as BaseCrawler;
 
 trait LoginPanther
 {
-    public function logAdmin(BrowserHelper $helper): void
+    public function logAdmin(BrowserHelper $helper): BaseCrawler
     {
         $crawler = $helper->get('/admin/login');
 
@@ -32,8 +33,6 @@ trait LoginPanther
         $form->submit();
 
         $tab = '.ibexa-main-menu';
-        $crawler = $helper->waitFor($tab);
-        $crawler->filter($tab)->count();
-        $this->assertEquals(1, $crawler->filter($tab)->count());
+        return $helper->waitFor($tab);
     }
 }
