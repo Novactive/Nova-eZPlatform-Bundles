@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Novactive\Bundle\eZExtraBundle\Controller;
 
+use Exception;
 use Ibexa\Bundle\Core\Controller;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use Symfony\Component\HttpFoundation\Response;
@@ -36,7 +37,7 @@ class PictureController extends Controller
             return [
                 'picture' => $content, 'fieldIdentifier' => $fieldIdentifier, 'alias' => $alias, 'options' => $options,
             ];
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             $r = new Response();
             $r->setContent("Object $contentId doesn't exist ($fieldIdentifier, $alias)");
 

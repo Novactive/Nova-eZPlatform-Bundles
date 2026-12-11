@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Novactive\EzSolrSearchExtraBundle\Controller\SolrAdmin;
 
+use Exception;
 use Novactive\EzSolrSearchExtra\Api\Schema\ManagedResourcesService;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
 use Symfony\Component\Routing\Annotation\Route;
@@ -35,7 +36,7 @@ class ManagedResourcesController extends BaseController
      * @Template("@ibexadesign/solr/admin/dashboard.html.Twig")
      *
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException
-     * @throws \Exception
+     * @throws Exception
      */
     public function dashboardAction(): array
     {

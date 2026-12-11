@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Novactive\EzSolrSearchExtra\Search;
 
+use Exception;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Search\Document;
 use Ibexa\Solr\CoreFilter;
@@ -83,7 +84,7 @@ class ExtendedSearchHandler
     }
 
     /**
-     * @throws \Exception
+     * @throws Exception
      */
     public function request(
         string $method,
@@ -95,7 +96,7 @@ class ExtendedSearchHandler
     }
 
     /**
-     * @throws \Exception
+     * @throws Exception
      */
     public function reload(): void
     {

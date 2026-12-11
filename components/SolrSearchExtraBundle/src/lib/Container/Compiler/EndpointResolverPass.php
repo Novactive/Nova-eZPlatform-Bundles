@@ -2,13 +2,14 @@
 
 namespace Novactive\EzSolrSearchExtra\Container\Compiler;
 
+use LogicException;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class EndpointResolverPass implements CompilerPassInterface
 {
     /**
-     * @throws \LogicException
+     * @throws LogicException
      */
     public function process(ContainerBuilder $container)
     {

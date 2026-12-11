@@ -8,6 +8,7 @@ use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Taxonomy\Service\TaxonomyServiceInterface;
 use Ibexa\Contracts\Taxonomy\Value\TaxonomyEntry;
 use Ibexa\Taxonomy\Exception\TaxonomyEntryNotFoundException;
+use Throwable;
 
 class IbexaTaxonomyImporter
 {
@@ -72,7 +73,7 @@ class IbexaTaxonomyImporter
                     $ibexaTaxonomyData->getModificationDate()
                 );
             }
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             dump($exception, $ibexaTaxonomyData);
             throw $exception;
         }

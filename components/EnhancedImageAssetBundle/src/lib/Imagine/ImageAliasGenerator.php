@@ -105,8 +105,8 @@ class ImageAliasGenerator implements VariationHandler
         $variationWidth = $variationHeight = null;
         // Create the image alias only if it does not already exist.
         if (
-            IORepositoryResolver::VARIATION_ORIGINAL !== $variationName
-            && !$this->ioResolver->isStored($originalPath, $variationName)
+            IORepositoryResolver::VARIATION_ORIGINAL !== $variationName &&
+            !$this->ioResolver->isStored($originalPath, $variationName)
         ) {
             try {
                 $originalBinary = $this->dataLoader->find($originalPath);

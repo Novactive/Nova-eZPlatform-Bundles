@@ -174,7 +174,7 @@ abstract class AbstractWorkflow implements WorkflowInterface
     }
 
     /**
-     * @throws \Throwable
+     * @throws Throwable
      */
     protected function processItem($item): void
     {

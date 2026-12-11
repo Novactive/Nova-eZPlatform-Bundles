@@ -48,9 +48,9 @@ class MaintenanceSubscriber implements EventSubscriberInterface, SiteAccessAware
         if (null !== $this->siteAccess) {
             $siteaccessName = $this->siteAccess->name;
             if (
-                true === $this->fileHelper->isMaintenanceEnabled($siteaccessName)
-                && true === $this->fileHelper->isMaintenanceModeRunning($siteaccessName)
-                && false === $this->fileHelper->isClientIpAuthorized(
+                true === $this->fileHelper->isMaintenanceEnabled($siteaccessName) &&
+                true === $this->fileHelper->isMaintenanceModeRunning($siteaccessName) &&
+                false === $this->fileHelper->isClientIpAuthorized(
                     $event->getRequest()->getClientIp(),
                     $this->siteAccess
                 )

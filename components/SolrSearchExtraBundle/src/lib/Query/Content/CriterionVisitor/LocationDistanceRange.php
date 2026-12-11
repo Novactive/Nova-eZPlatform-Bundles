@@ -19,12 +19,12 @@ class LocationDistanceRange extends CriterionVisitor
     public function canVisit(Criterion $criterion)
     {
         return
-            $criterion instanceof LocationDistance
-            && (Operator::LT === $criterion->operator
-              || Operator::LTE === $criterion->operator
-              || Operator::GT === $criterion->operator
-              || Operator::GTE === $criterion->operator
-              || Operator::BETWEEN === $criterion->operator);
+            $criterion instanceof LocationDistance &&
+            (Operator::LT === $criterion->operator ||
+              Operator::LTE === $criterion->operator ||
+              Operator::GT === $criterion->operator ||
+              Operator::GTE === $criterion->operator ||
+              Operator::BETWEEN === $criterion->operator);
     }
 
     public function visit(Criterion $criterion, ?CriterionVisitor $subVisitor = null)
@@ -35,8 +35,8 @@ class LocationDistanceRange extends CriterionVisitor
         $end = isset($criterion->value[1]) ? $criterion->value[1] : 63510;
 
         if (
-            (Operator::LT === $criterion->operator)
-             || (Operator::LTE === $criterion->operator)
+            (Operator::LT === $criterion->operator) ||
+             (Operator::LTE === $criterion->operator)
         ) {
             $end = $start;
             $start = null;

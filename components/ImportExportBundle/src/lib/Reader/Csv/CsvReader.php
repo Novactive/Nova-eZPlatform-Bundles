@@ -11,6 +11,7 @@ use AlmaviaCX\Bundle\IbexaImportExport\Item\Iterator\SeekableItemIterator;
 use AlmaviaCX\Bundle\IbexaImportExport\Reader\File\AbstractFileReader;
 use AlmaviaCX\Bundle\IbexaImportExport\Reader\ReaderIteratorInterface;
 use Ibexa\Core\Persistence\Legacy\Content\UrlAlias\SlugConverter;
+use Iterator;
 use JMS\TranslationBundle\Model\Message;
 use JMS\TranslationBundle\Translation\TranslationContainerInterface;
 use Symfony\Component\Translation\TranslatableMessage;
@@ -28,7 +29,7 @@ class CsvReader extends AbstractFileReader implements TranslationContainerInterf
     /**
      * @throws \League\Flysystem\FilesystemException
      *
-     * @return \Iterator<\AlmaviaCX\Bundle\IbexaImportExport\Item\ItemAccessorInterface>
+     * @return Iterator<\AlmaviaCX\Bundle\IbexaImportExport\Item\ItemAccessorInterface>
      */
     public function __invoke(): ReaderIteratorInterface
     {

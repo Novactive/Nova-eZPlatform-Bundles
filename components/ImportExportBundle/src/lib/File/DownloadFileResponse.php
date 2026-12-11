@@ -165,7 +165,7 @@ class DownloadFileResponse extends Response
     /**
      * {@inheritdoc}
      *
-     * @throws \LogicException when the content is not null
+     * @throws LogicException when the content is not null
      */
     public function setContent($content)
     {

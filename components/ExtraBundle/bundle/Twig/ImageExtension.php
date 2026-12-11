@@ -16,10 +16,10 @@ namespace Novactive\Bundle\eZExtraBundle\Twig;
 
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\Field;
-use Ibexa\Core\FieldType\Image\Value as ImageValue;
-use Ibexa\Core\FieldType\ImageAsset\Value as ImageAssetValue;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Contracts\Core\Variation\VariationHandler;
+use Ibexa\Core\FieldType\Image\Value as ImageValue;
+use Ibexa\Core\FieldType\ImageAsset\Value as ImageAssetValue;
 use Novactive\Bundle\eZExtraBundle\Core\Helper\eZ\WrapperFactory;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
