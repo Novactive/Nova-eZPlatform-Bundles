@@ -102,3 +102,7 @@ parameters:
                     noindex: 'noindex'
             default_pattern: 'all'
             icon: 'book'
+        'jsonld':
+            label: 'JSON-LD'
+            type: 'jsonld'
+            icon: 'book'

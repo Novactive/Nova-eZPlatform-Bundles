@@ -12,6 +12,8 @@ services:
         bind:
             $entityManager: "@novaezeo.doctrine.entity_manager"
 
+    Novactive\Bundle\eZSEOBundle\Core\MetasConfig: ~
+
     Novactive\Bundle\eZSEOBundle\Core\FieldType\MetaFieldConverter\:
         resource: '../../Core/FieldType/MetaFieldConverter/*'
 

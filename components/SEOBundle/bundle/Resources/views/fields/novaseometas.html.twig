@@ -5,7 +5,14 @@
     {% set isCanonicalFind = false %}
     {% set isTitleFind = false %}
     {% for meta in field.value.metas %}
-        {% if meta.content is not empty %}
+        {% if meta.fieldType == 'jsonld' %}
+            {% if meta.content is not empty %}
+                {% set jsonld = meta.content|jsonld_novaseometas %}
+                {% if jsonld is not empty %}
+                    <script type="application/ld+json">{{ jsonld }}</script>
+                {% endif %}
+            {% endif %}
+        {% elseif meta.content is not empty %}
             {% if meta.name == "title" %}
                 <title>{{ meta.content }}</title>
                 {% set isTitleFind = true %}
