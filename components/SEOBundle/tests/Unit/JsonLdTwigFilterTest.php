@@ -27,7 +27,7 @@ class JsonLdTwigFilterTest extends TestCase
 
     public function testFilterRegistered(): void
     {
-        $names = array_map(static fn ( $filter) => $filter->getName(), $this->extension()->getFilters());
+        $names = array_map(static fn ($filter) => $filter->getName(), $this->extension()->getFilters());
         $this->assertContains('jsonld_novaseometas', $names);
     }
 
