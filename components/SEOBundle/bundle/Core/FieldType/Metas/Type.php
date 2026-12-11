@@ -19,8 +19,11 @@ use Ibexa\Core\Base\Exceptions\InvalidArgumentType;
 use Ibexa\Core\FieldType\FieldType;
 use Ibexa\Core\FieldType\ValidationError;
 use Ibexa\Core\FieldType\Value as CoreValue;
+use Novactive\Bundle\eZSEOBundle\Core\FieldType\MetaFieldConverter\JsonLdValidator;
 use Novactive\Bundle\eZSEOBundle\Core\FieldType\MetaFieldConverter\SeoMetadataFieldTypeRegistry;
+use Novactive\Bundle\eZSEOBundle\Core\FieldType\MetaFieldConverter\SeoMetadataJsonLdFieldType;
 use Novactive\Bundle\eZSEOBundle\Core\Meta;
+use Novactive\Bundle\eZSEOBundle\Core\MetasConfig;
 
 class Type extends FieldType
 {
@@ -38,10 +41,41 @@ class Type extends FieldType
 
     protected SeoMetadataFieldTypeRegistry $metadataFieldTypeRegistry;
 
+    protected ?MetasConfig $metasConfig;
+
     public function __construct(
-        SeoMetadataFieldTypeRegistry $metadataFieldTypeRegistry
+        SeoMetadataFieldTypeRegistry $metadataFieldTypeRegistry,
+        ?MetasConfig $metasConfig = null
     ) {
         $this->metadataFieldTypeRegistry = $metadataFieldTypeRegistry;
+        $this->metasConfig = $metasConfig;
+    }
+
+    /**
+     * Rejects invalid JSON for metas configured with the 'jsonld' type (also covers API/import writes).
+     */
+    public function validate(FieldDefinition $fieldDefinition, SPIValue $value): array
+    {
+        $errors = [];
+        if (null === $this->metasConfig || !$value instanceof Value) {
+            return $errors;
+        }
+        foreach ($value->metas as $meta) {
+            if (SeoMetadataJsonLdFieldType::IDENTIFIER !== $this->metasConfig->getFieldType($meta->getName())) {
+                continue;
+            }
+            $error = JsonLdValidator::getError($meta->getContent());
+            if (null !== $error) {
+                $errors[] = new ValidationError(
+                    "The JSON-LD meta '%name%' is not valid JSON: %error%",
+                    null,
+                    ['%name%' => $meta->getName(), '%error%' => $error],
+                    'metas'
+                );
+            }
+        }
+
+        return $errors;
     }
 
     /**

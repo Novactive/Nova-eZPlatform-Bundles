@@ -6,6 +6,7 @@ namespace AlmaviaCX\Bundle\IbexaImportExport\Writer\Ibexa\Content;
 
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Repository;
+use Throwable;
 
 class IbexaContentImporter
 {
@@ -74,7 +75,7 @@ class IbexaContentImporter
                     $contentData->getModificationDate()
                 );
             }
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             dump($exception, $contentData);
             throw $exception;
         }

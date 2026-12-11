@@ -12,9 +12,9 @@
 
 namespace Novactive\Bundle\eZSEOBundle\Form\Type;
 
-use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Novactive\Bundle\eZSEOBundle\Core\FieldType\MetaFieldConverter\SeoMetadataFieldTypeRegistry;
 use Novactive\Bundle\eZSEOBundle\Core\Meta;
+use Novactive\Bundle\eZSEOBundle\Core\MetasConfig;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -28,17 +28,17 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 class MetaType extends AbstractType
 {
     protected SeoMetadataFieldTypeRegistry $metadataFieldTypeRegistry;
-    protected ConfigResolverInterface $configResolver;
+    protected MetasConfig $metasConfig;
 
     /**
      * Constructor.
      */
     public function __construct(
-        ConfigResolverInterface $configResolver,
+        MetasConfig $metasConfig,
         SeoMetadataFieldTypeRegistry $metadataFieldTypeRegistry
     ) {
         $this->metadataFieldTypeRegistry = $metadataFieldTypeRegistry;
-        $this->configResolver = $configResolver;
+        $this->metasConfig = $metasConfig;
     }
 
     public function getName(): string
@@ -53,17 +53,15 @@ class MetaType extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $config = [];
         $type = 'text';
         $options = [
             'label' => ucfirst($builder->getName()),
             'label_attr' => ['style' => 'font-weight:700'],
         ];
 
-        $novaEzseo = $this->configResolver->getParameter('fieldtype_metas', 'nova_ezseo');
-        if (isset($novaEzseo[$builder->getName()])) {
-            $config = $novaEzseo[$builder->getName()];
-            $type = $config['type'] ?? $type;
+        $config = $this->metasConfig->get($builder->getName());
+        if ([] !== $config) {
+            $type = $this->metasConfig->getFieldType($builder->getName());
             if ('select' === $type) {
                 $options = array_merge($options, $config['params']);
             }

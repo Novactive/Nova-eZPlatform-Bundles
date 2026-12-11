@@ -13,18 +13,14 @@
 namespace Novactive\Bundle\eZSEOBundle\Core;
 
 use EzSystems\EzPlatformAdminUi\UI\Config\ProviderInterface;
-use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 
 class SeoMetas implements ProviderInterface
 {
-    /**
-     * @var ConfigResolverInterface
-     */
-    protected $configResolver;
+    protected MetasConfig $metasConfig;
 
-    public function __construct(ConfigResolverInterface $configResolver)
+    public function __construct(MetasConfig $metasConfig)
     {
-        $this->configResolver = $configResolver;
+        $this->metasConfig = $metasConfig;
     }
 
     /**
@@ -33,7 +29,7 @@ class SeoMetas implements ProviderInterface
     public function getConfig()
     {
         $list = [];
-        $metas = $this->configResolver->getParameter('fieldtype_metas', 'nova_ezseo');
+        $metas = $this->metasConfig->getAll();
         foreach ($metas as $metaIdentifier => $meta) {
             $meta['identifier'] = $metaIdentifier;
             $list[] = $meta;

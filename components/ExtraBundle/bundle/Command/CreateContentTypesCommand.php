@@ -14,8 +14,9 @@ declare(strict_types=1);
 
 namespace Novactive\Bundle\eZExtraBundle\Command;
 
-use Ibexa\Contracts\Core\Repository\Repository;
+use Exception;
 use Ibexa\Contracts\Core\FieldType\ValidationError;
+use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Core\Helper\TranslationHelper;
 use Novactive\Bundle\eZExtraBundle\Core\Manager\eZ\ContentType as ContentTypeManager;
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
@@ -200,7 +201,7 @@ final class CreateContentTypesCommand extends Command
                     [],
                     $lang
                 );
-            } catch (\Exception $e) {
+            } catch (Exception $e) {
                 $output->writeln("<error>{$e->getMessage()}</error>");
                 $errors = $e->getFieldErrors();
                 foreach ($errors as $attrIdentifier => $errorArray) {

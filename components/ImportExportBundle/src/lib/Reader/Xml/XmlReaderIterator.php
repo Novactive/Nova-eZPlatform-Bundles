@@ -6,11 +6,12 @@ namespace AlmaviaCX\Bundle\IbexaImportExport\Reader\Xml;
 
 use Countable;
 use DOMDocument;
+use DOMNode;
 use SeekableIterator;
 
 class XmlReaderIterator implements SeekableIterator, Countable
 {
-    /** @var \DOMNode|bool */
+    /** @var DOMNode|bool */
     protected $current;
     protected int $currentIndex = 0;
     protected XmlParser $xmlParser;
@@ -54,7 +55,7 @@ class XmlReaderIterator implements SeekableIterator, Countable
     }
 
     /**
-     * @return \DOMNode|bool
+     * @return DOMNode|bool
      */
     protected function findNextNode()
     {

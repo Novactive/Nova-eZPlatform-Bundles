@@ -87,13 +87,13 @@ class PublishDateFieldMapper extends ContentTranslationFieldMapper
 
             foreach ($contentType->fieldDefinitions as $fieldDefinition) {
                 if (
-                    $fieldDefinition->id !== $field->fieldDefinitionId
-                    || (
+                    $fieldDefinition->id !== $field->fieldDefinitionId ||
+                    (
                         !in_array(
                             $fieldDefinition->identifier,
                             $this->fieldIdentifiers
-                        )
-                        && !in_array(
+                        ) &&
+                        !in_array(
                             "{$contentType->identifier}/{$fieldDefinition->identifier}",
                             $this->fieldIdentifiers
                         )

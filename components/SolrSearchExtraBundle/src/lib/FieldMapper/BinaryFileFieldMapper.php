@@ -64,9 +64,9 @@ class BinaryFileFieldMapper
     {
         foreach ($contentType->fieldDefinitions as $fieldDefinition) {
             if (
-                $fieldDefinition->id !== $field->fieldDefinitionId
-                 || !$fieldDefinition->isSearchable
-                 || !$field->value->externalData
+                $fieldDefinition->id !== $field->fieldDefinitionId ||
+                 !$fieldDefinition->isSearchable ||
+                 !$field->value->externalData
             ) {
                 continue;
             }

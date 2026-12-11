@@ -12,8 +12,8 @@ declare(strict_types=1);
 
 namespace Novactive\Bundle\eZExtraBundle\Tests;
 
-use Ibexa\Contracts\Core\Repository\Repository;
 use Faker\Factory;
+use Ibexa\Contracts\Core\Repository\Repository;
 use Novactive\Bundle\eZExtraBundle\Core\Manager\eZ\Content as ContentManager;
 use Novactive\eZPlatform\Bundles\Tests\WebTestCase;
 

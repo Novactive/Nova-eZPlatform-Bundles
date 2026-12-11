@@ -12,14 +12,12 @@ declare(strict_types=1);
 
 namespace Novactive\eZPlatform\Bundles\Tests;
 
-use PHPUnit\Framework\TestCase as BaseTestCase;
+use Symfony\Component\Panther\PantherTestCase as BaseTestCase;
 use Symfony\Component\Panther\Client as PantherClient;
 use Symfony\Component\Panther\PantherTestCaseTrait;
 
 class PantherTestCase extends BaseTestCase
 {
-    use PantherTestCaseTrait;
-
     public const CHROME = 'chrome';
     public const FIREFOX = 'firefox';
     public const BASE_URI = 'https://127.0.0.1:8000';
@@ -28,7 +26,7 @@ class PantherTestCase extends BaseTestCase
     {
         return self::createPantherClient(
             [
-                'browser' => self::CHROME,
+                'browser' => self::FIREFOX,
                 'external_base_uri' => getenv('PANTHER_EXTERNAL_BASE_URI') ? :
                     $_SERVER['PANTHER_EXTERNAL_BASE_URI'] ?? self::BASE_URI,
             ],

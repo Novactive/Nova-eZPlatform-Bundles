@@ -24,7 +24,7 @@ trait AskValidLocaleBranch
         string $questionStr,
         string $default,
         InputInterface $input,
-        OutputInterface $output
+        OutputInterface $output,
     ): string {
         $helper = $this->getHelper('question');
         $question = new Question($questionStr."? <fg=yellow>[$default]</> : ", $default);

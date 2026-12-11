@@ -6,6 +6,7 @@ namespace AlmaviaCX\Bundle\IbexaImportExport\Workflow;
 
 use Psr\Container\ContainerInterface;
 use ReflectionClass;
+use ReflectionException;
 use Symfony\Component\VarExporter\Instantiator;
 
 class WorkflowRegistry
@@ -38,7 +39,7 @@ class WorkflowRegistry
             $instance = Instantiator::instantiate($workflowServiceClassName);
 
             return $workflowService->getMethod('getDefaultConfig')->invoke($instance);
-        } catch (\ReflectionException $e) {
+        } catch (ReflectionException $e) {
             return null;
         }
     }
@@ -49,7 +50,7 @@ class WorkflowRegistry
     }
 
     /**
-     * @throws \ReflectionException
+     * @throws ReflectionException
      *
      * @return ReflectionClass<\AlmaviaCX\Bundle\IbexaImportExport\Workflow\WorkflowInterface>
      */

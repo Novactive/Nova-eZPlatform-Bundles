@@ -13,7 +13,7 @@ services:
 
     Novactive\Bundle\eZSEOBundle\Core\SeoMetas:
         arguments:
-            - "@ibexa.config.resolver"
+            - '@Novactive\Bundle\eZSEOBundle\Core\MetasConfig'
         tags:
             - { name: ibexa.admin_ui.config.provider, key: 'seoMetas' }
 

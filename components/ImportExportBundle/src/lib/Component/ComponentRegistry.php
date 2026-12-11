@@ -6,6 +6,7 @@ namespace AlmaviaCX\Bundle\IbexaImportExport\Component;
 
 use Psr\Container\ContainerInterface;
 use ReflectionClass;
+use ReflectionException;
 
 class ComponentRegistry
 {
@@ -28,7 +29,7 @@ class ComponentRegistry
             $componentClass = new ReflectionClass($componentClassName);
 
             return $componentClass->getMethod('getOptionsFormType')->invoke(null);
-        } catch (\ReflectionException $e) {
+        } catch (ReflectionException $e) {
             return null;
         }
     }
@@ -43,7 +44,7 @@ class ComponentRegistry
             $componentClass = new ReflectionClass($componentClassName);
 
             return $componentClass->getMethod('getName')->invoke(null);
-        } catch (\ReflectionException $e) {
+        } catch (ReflectionException $e) {
             return null;
         }
     }

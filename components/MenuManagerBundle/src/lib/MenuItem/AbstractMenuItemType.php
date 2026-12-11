@@ -16,6 +16,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Knp\Menu\FactoryInterface;
 use Novactive\EzMenuManagerBundle\Entity\MenuItem;
 use ReflectionClass;
+use ReflectionException;
 
 abstract class AbstractMenuItemType implements MenuItemTypeInterface
 {
@@ -35,7 +36,7 @@ abstract class AbstractMenuItemType implements MenuItemTypeInterface
     }
 
     /**
-     * @throws \ReflectionException
+     * @throws ReflectionException
      */
     public function createEntity(): MenuItem
     {

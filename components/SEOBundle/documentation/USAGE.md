@@ -303,3 +303,31 @@ Help:
      - Category will be: SEO
 ```
 
+## JSON-LD meta
+
+A meta of type `jsonld` lets editors paste complete JSON-LD (schema.org) structured data per content item,
+typically generated with a browser extension or an AI tool.
+
+```yaml
+nova_ezseo:
+    system:
+        default:
+            fieldtype_metas:
+                jsonld:
+                    label: 'JSON-LD'
+                    type: 'jsonld'
+                    icon: 'book'
+```
+
+* The feature is opt-in: nothing changes until the meta is declared.
+* The value must be valid JSON (an object or an array), otherwise saving is refused (back office and API).
+  Valid JSON without `@context`/`@type` is accepted.
+* It is rendered by the metas field template as `<script type="application/ld+json">` (never as a `<meta>` tag).
+  The JSON is re-encoded so `<`, `>`, `&` are escaped and cannot break out of the script block.
+* An empty value renders nothing. Placeholders and default values are not supported for this meta.
+
+Example value:
+
+```json
+{"@context": "https://schema.org", "@type": "Article", "headline": "My article"}
+```
