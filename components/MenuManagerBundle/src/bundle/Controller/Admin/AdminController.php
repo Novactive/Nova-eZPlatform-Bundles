@@ -10,7 +10,7 @@
  * @license   https://github.com/Novactive/NovaeZMenuManagerBundle/blob/master/LICENSE
  */
 
-namespace Novactive\EzMenuManagerBundle\Controller;
+namespace Novactive\EzMenuManagerBundle\Controller\Admin;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Ibexa\Contracts\AdminUi\Controller\Controller;

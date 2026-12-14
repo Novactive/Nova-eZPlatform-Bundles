@@ -10,7 +10,7 @@
  * @license   https://github.com/Novactive/NovaeZMenuManagerBundle/blob/master/LICENSE
  */
 
-namespace Novactive\EzMenuManagerBundle\Controller;
+namespace Novactive\EzMenuManagerBundle\Controller\Admin;
 
 use Ibexa\Contracts\AdminUi\Controller\Controller;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;

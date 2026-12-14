@@ -17,9 +17,11 @@ services:
             $persistenceCacheAdapter: '@ibexa.cache_pool'
 #            $locationHandler: '@Ibexa\Contracts\Core\Persistence\Content\Location\Handler'
 
-    Novactive\EzMenuManagerBundle\Controller\:
-        resource: '../../Controller/*'
+    Novactive\EzMenuManagerBundle\Controller\Admin\:
+        resource: '../../Controller/Admin/*'
+        parent: Ibexa\Contracts\AdminUi\Controller\Controller
         public: true
+        tags: ['controller.service_arguments']
 
     Novactive\EzMenuManager\Form\Type\:
         resource: '../../../lib/Form/Type/*'

@@ -3,8 +3,10 @@ services:
         autoconfigure: true
         autowire: true
 
-    AlmaviaCX\Bundle\IbexaRichTextExtraBundle\Controller\UploadFileController:
+    AlmaviaCX\Bundle\IbexaRichTextExtraBundle\Controller\Admin\UploadFileController:
+        parent: Ibexa\Contracts\AdminUi\Controller\Controller
         public: true
+        tags: ['controller.service_arguments']
 
     AlmaviaCX\Bundle\IbexaRichTextExtra\FieldType\BinaryFile\Mapper:
 
