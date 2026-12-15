@@ -12,25 +12,20 @@
 
 namespace Novactive\Bundle\eZ2FABundle\Controller;
 
-use Ibexa\Contracts\AdminUi\Controller\Controller;
-use Ibexa\Contracts\Core\Repository\PermissionResolver;
-use Ibexa\Contracts\Core\Repository\UserService;
-use Ibexa\Core\MVC\Symfony\Routing\Generator\UrlAliasGenerator;
 use Ibexa\Core\MVC\Symfony\Security\User;
 use Novactive\Bundle\eZ2FABundle\Core\QRCodeGenerator;
 use Novactive\Bundle\eZ2FABundle\Core\SiteAccessAwareAuthenticatorResolver;
 use Novactive\Bundle\eZ2FABundle\Form\Type\TwoFactorAuthType;
 use Novactive\Bundle\eZ2FABundle\Form\Type\TwoFactorMethodType;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\RouterInterface;
-use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class TwoFactorAuthController extends Controller
+class TwoFactorAuthController extends AbstractController
 {
     /**
      * @SuppressWarnings("PMD.NPathComplexity")
@@ -156,38 +151,12 @@ class TwoFactorAuthController extends Controller
         );
     }
 
-    public function resetAction(
-        SiteAccessAwareAuthenticatorResolver $saAuthenticatorResolver,
-        UserService $userService,
-        RouterInterface $router,
-        PermissionResolver $permissionResolver,
-        ?int $userId = null
-    ): RedirectResponse {
-        if (null === $userId) {
-            /* @var User $user */
-            $user = $this->getUser();
-        } else {
-            if (!$permissionResolver->hasAccess('2fa_management', 'all_functions')) {
-                throw new AccessDeniedException('Limited access !!!');
-            }
-
-            $apiUser = $userService->loadUser($userId);
-            $user = new User($apiUser);
-            $contentId = $apiUser->contentInfo->id;
-            $locationId = $apiUser->contentInfo->mainLocationId;
-        }
+    public function resetAction(SiteAccessAwareAuthenticatorResolver $saAuthenticatorResolver): RedirectResponse
+    {
+        /* @var User $user */
+        $user = $this->getUser();
 
         $saAuthenticatorResolver->deleteUserAuthSecretAndEmail($user);
-
-        if (isset($contentId, $locationId)) {
-            return new RedirectResponse(
-                $router->generate(
-                    UrlAliasGenerator::INTERNAL_CONTENT_VIEW_ROUTE,
-                    ['contentId' => $contentId, 'locationId' => $locationId]
-                ).
-                '#ez-tab-location-view-reset-for-user#tab'
-            );
-        }
 
         return $this->redirectToRoute('2fa_setup');
     }
