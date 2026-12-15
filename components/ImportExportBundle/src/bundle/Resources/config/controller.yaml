@@ -1,5 +1,6 @@
 services:
     AlmaviaCX\Bundle\IbexaImportExportBundle\Controller\Admin\JobController:
+        parent: Ibexa\Contracts\AdminUi\Controller\Controller
         autowire: true
         arguments:
             $formFactory: '@form.factory'
@@ -11,6 +12,7 @@ services:
             - controller.service_arguments
 
     AlmaviaCX\Bundle\IbexaImportExportBundle\Controller\Admin\WriterController:
+        parent: Ibexa\Contracts\AdminUi\Controller\Controller
         autowire: true
         arguments:
             $twig: '@twig'

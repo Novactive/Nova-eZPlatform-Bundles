@@ -9,9 +9,11 @@ services:
     # if you need to do this, you can override this setting on individual services
     public: false
 
-  Novactive\EzSolrSearchExtraBundle\Controller\:
-    resource: "../../Controller/*"
+  Novactive\EzSolrSearchExtraBundle\Controller\SolrAdmin\:
+    resource: "../../Controller/SolrAdmin/*"
+    parent: Ibexa\Contracts\AdminUi\Controller\Controller
     public: true
+    tags: ['controller.service_arguments']
 
   Novactive\EzSolrSearchExtra\EventListener\:
     resource: "../../../lib/EventListener/*"

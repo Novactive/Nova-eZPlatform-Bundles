@@ -12,7 +12,7 @@
 
 declare(strict_types=1);
 
-namespace Novactive\EzMenuManagerBundle\Controller;
+namespace Novactive\EzMenuManagerBundle\Controller\Admin;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Ibexa\Contracts\AdminUi\Controller\Controller;

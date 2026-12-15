@@ -1,6 +1,6 @@
 <?php
 
-namespace AlmaviaCX\Bundle\IbexaRichTextExtraBundle\Controller;
+namespace AlmaviaCX\Bundle\IbexaRichTextExtraBundle\Controller\Admin;
 
 use AlmaviaCX\Bundle\IbexaRichTextExtra\FieldType\BinaryFile\Mapper;
 use AlmaviaCX\Bundle\IbexaRichTextExtra\Form\Data\FileUploadData;
