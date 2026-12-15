@@ -13,17 +13,18 @@ declare(strict_types=1);
 namespace Novactive\eZPlatform\Bundles\Command;
 
 use Novactive\eZPlatform\Bundles\Core\Splitter;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\Process\Process;
 
+#[AsCommand('sync')]
 final class SyncCommand extends Command
 {
     use AskValidLocaleBranch;
     use AskValidComponents;
-
-    protected static $defaultName = 'sync';
 
     protected function configure(): void
     {
@@ -33,9 +34,16 @@ final class SyncCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
+        $process = new Process(['git', 'rev-parse', '--abbrev-ref', 'HEAD']);
+        $process->run();
+        $currentBranch = trim($process->getOutput());
+        $defaultBranch = $process->isSuccessful() && '' !== $currentBranch && 'HEAD' !== $currentBranch
+            ? $currentBranch
+            : 'master';
+
         $branch = $this->askValidLocaleBranch(
             'Please enter the name of the branch to sync',
-            'master',
+            $defaultBranch,
             $input,
             $output
         );
