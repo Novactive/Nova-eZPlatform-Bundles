@@ -30,10 +30,19 @@ list:
 
 .PHONY: codeclean
 codeclean: ## Coding Standard checks
-	@ddev exec -d /var/www/html "$(PHP_BIN) ./vendor/bin/phpcbf --standard=.cs/cs_ruleset.xml --extensions=php src/ components/ bin/"
-	@ddev exec -d /var/www/html "$(PHP_BIN) ./vendor/bin/php-cs-fixer fix --config=.cs/.php_cs.php"
-	@ddev exec -d /var/www/html "$(PHP_BIN) ./vendor/bin/phpcs --standard=.cs/cs_ruleset.xml --extensions=php src/ components/ bin/"
-	@ddev exec -d /var/www/html "$(PHP_BIN) ./vendor/bin/phpmd src,components,bin text .cs/md_ruleset.xml"
+	@ddev exec -d /var/www/html "$(PHP_BIN) ./vendor/bin/phpcbf --standard=.cs/cs_ruleset.xml --extensions=php src/ bin/ > /dev/null || true"
+	@ddev exec -d /var/www/html "$(PHP_BIN) ./vendor/bin/php-cs-fixer fix --config=.cs/.php_cs.php --allow-risky=yes"
+	@ddev exec -d /var/www/html "$(PHP_BIN) ./vendor/bin/phpcs --standard=.cs/cs_ruleset.xml --extensions=php src/ bin/"
+	@ddev exec -d /var/www/html "$(PHP_BIN) ./vendor/bin/phpmd src,bin text .cs/md_ruleset.xml"
+
+	@for COMPONENT in $(shell ls components); do \
+		if ddev exec -q -d /var/www/html "COMPONENT=$${COMPONENT} bin/ci-should install"; then \
+			ddev exec -d /var/www/html "$(PHP_BIN) ./vendor/bin/phpcbf --standard=.cs/cs_ruleset.xml --extensions=php components/${COMPONENT} > /dev/null || true"; \
+			ddev exec -d /var/www/html "COMPONENT=$${COMPONENT} $(PHP_BIN) ./vendor/bin/php-cs-fixer fix --config=.cs/.php_cs.php --allow-risky=yes"; \
+			ddev exec -d /var/www/html "$(PHP_BIN) ./vendor/bin/phpcs --standard=.cs/cs_ruleset.xml --extensions=php components/${COMPONENT}"; \
+			ddev exec -d /var/www/html "$(PHP_BIN) ./vendor/bin/phpmd components/${COMPONENT} text .cs/md_ruleset.xml"; \
+		fi \
+	done
 
 .PHONY: install
 install: ## Install vendors
@@ -56,6 +65,7 @@ post-install: wrap-bundles
 	@ln -sf $(EZ_DIR)/node_modules
 	@ddev exec "yarn add --dev algoliasearch react react-collapsible react-dom react-instantsearch-dom"
 
+	@ddev exec "$(COMPOSER) config minimum-stability dev"
 	@ddev exec "$(COMPOSER) update"
 	@ddev exec "$(CONSOLE) d:s:u --force"
 
@@ -90,9 +100,10 @@ installibexa: install ## Install Ibexa as the local project
 .PHONY: tests
 tests: ## Run the tests
 	@echo " ..:: Global Mono Repo Testing ::.."
+	@ddev exec -d /var/www/html "vendor/bin/bdi detect drivers -v"
 	@ddev exec -d /var/www/html "PANTHER_NO_HEADLESS=${SHOW_CHROME} APP_ENV=test $(PHP_BIN) ./vendor/bin/phpunit -c 'tests' 'tests' --exclude-group behat"
 	@for COMPONENT in $(shell ls components); do \
-    	if COMPONENT=$${COMPONENT} bin/ci-should test; then \
+    	if ddev exec -q -d /var/www/html "COMPONENT=$${COMPONENT} bin/ci-should test"; then \
     		echo " ..:: Testing $${COMPONENT} ::.."; \
     		ddev exec -d /var/www/html "PANTHER_NO_HEADLESS=${SHOW_CHROME} APP_ENV=test $(PHP_BIN) ./vendor/bin/phpunit -c 'components/$${COMPONENT}/tests' 'components/$${COMPONENT}/tests' --exclude-group behat"; \
 		fi \

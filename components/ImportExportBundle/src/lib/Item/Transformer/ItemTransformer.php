@@ -6,6 +6,7 @@ namespace AlmaviaCX\Bundle\IbexaImportExport\Item\Transformer;
 
 use Ibexa\Contracts\Core\Repository\Exceptions\PropertyNotFoundException;
 use ReflectionClass;
+use ReflectionException;
 use ReflectionProperty;
 
 class ItemTransformer
@@ -54,7 +55,7 @@ class ItemTransformer
     /**
      * @param object|string $objectOrClass
      *
-     * @throws \ReflectionException
+     * @throws ReflectionException
      */
     protected function getPropertiesPaths($objectOrClass, string $prefix = ''): array
     {

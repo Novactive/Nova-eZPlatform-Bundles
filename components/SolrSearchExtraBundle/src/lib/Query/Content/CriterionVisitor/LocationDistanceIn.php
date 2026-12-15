@@ -14,9 +14,9 @@ class LocationDistanceIn extends CriterionVisitor
     public function canVisit(Criterion $criterion)
     {
         return
-            $criterion instanceof LocationDistance
-            && (($criterion->operator ?: Operator::IN) === Operator::IN
-                 || Operator::EQ === $criterion->operator);
+            $criterion instanceof LocationDistance &&
+            (($criterion->operator ?: Operator::IN) === Operator::IN ||
+                 Operator::EQ === $criterion->operator);
     }
 
     public function visit(Criterion $criterion, ?CriterionVisitor $subVisitor = null)

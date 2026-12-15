@@ -14,15 +14,15 @@ declare(strict_types=1);
 
 namespace Novactive\Bundle\eZExtraBundle\EventListener;
 
-use Novactive\Bundle\eZExtraBundle\Core\Helper\eZ\Result;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\Location;
+use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Core\MVC\Symfony\View\ContentView;
 use Novactive\Bundle\eZExtraBundle\Core\Helper\eZ\Content as ContentHelper;
+use Novactive\Bundle\eZExtraBundle\Core\Helper\eZ\Result;
 use Novactive\Bundle\eZExtraBundle\Core\Helper\eZ\WrapperFactory;
-use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 
 abstract class Type
 {

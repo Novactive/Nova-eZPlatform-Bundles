@@ -43,7 +43,7 @@ class WorkflowExecutor
      * @param \AlmaviaCX\Bundle\IbexaImportExport\Workflow\WorkflowInterface             $workflow
      * @param array{reader?: ReaderOptions, processors?: array<mixed, ProcessorOptions>} $runtimeProcessConfiguration
      *
-     * @throws \Exception
+     * @throws Exception
      *
      * @return \AlmaviaCX\Bundle\IbexaImportExport\Workflow\WorkflowExecutionConfiguration
      */

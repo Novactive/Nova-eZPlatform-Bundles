@@ -17,6 +17,7 @@ use Novactive\EzMenuManager\MenuItem\AbstractMenuItemType;
 use Novactive\EzMenuManager\MenuItem\MenuItemValue;
 use Novactive\EzMenuManagerBundle\Entity\Menu;
 use Novactive\EzMenuManagerBundle\Entity\MenuItem;
+use ReflectionException;
 
 class DefaultMenuItemType extends AbstractMenuItemType
 {
@@ -109,7 +110,7 @@ class DefaultMenuItemType extends AbstractMenuItemType
     /**
      * @param $id
      *
-     * @throws \ReflectionException
+     * @throws ReflectionException
      *
      * @return MenuItem|object|null
      */

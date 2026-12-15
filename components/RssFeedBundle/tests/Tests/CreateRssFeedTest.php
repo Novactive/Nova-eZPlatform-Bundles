@@ -13,10 +13,13 @@ declare(strict_types=1);
 namespace Novactive\RssFeedBundle\Tests;
 
 use Novactive\eZPlatform\Bundles\Tests\BrowserHelper;
+use Novactive\eZPlatform\Bundles\Tests\Contracts\LoginPanther;
 use Novactive\eZPlatform\Bundles\Tests\PantherTestCase;
 
 class CreateRssFeedTest extends PantherTestCase
 {
+    use LoginPanther;
+
     private const FEED_URL_SLUG = 'testfeed';
 
     public function testFeedCreate(): void
@@ -24,15 +27,7 @@ class CreateRssFeedTest extends PantherTestCase
         $helper = new BrowserHelper($this->getPantherClient());
 
         // Logging in as Admin
-        $crawler = $helper->get('/admin/login');
-        $loginForm = $crawler->filter('form');
-        $loginForm->form(
-            [
-                '_username' => 'admin',
-                '_password' => 'publish',
-            ]
-        );
-        $loginForm->submit();
+        $crawler = $this->logAdmin($helper);
 
         // Creating Feed
         $crawler = $helper->get('/admin/rssfeeds/add');
@@ -63,13 +58,22 @@ class CreateRssFeedTest extends PantherTestCase
                 'rss_feeds[title]' => 'Test Feed',
                 'rss_feeds[description]' => 'Test Description',
                 'rss_feeds[url_slug]' => self::FEED_URL_SLUG,
-                'rss_feeds[feed_sites]' => ['site'],
             ]
         );
 
-        $form['rss_feeds[feed_items][0][contenttype_id]']->select('2');
+        // The native <select> is hidden behind Ibexa's custom dropdown: set it via JS
+        $helper->client()->executeScript(
+            "document.querySelectorAll('#rss_feeds_feed_sites option').forEach(o => o.selected = o.value === 'site');"
+        );
+
+        $setSelect = static fn (string $selector, string $value) => $helper->client()->executeScript(
+            'const s = document.querySelector(arguments[0]); s.value = arguments[1]; '.
+            "s.dispatchEvent(new Event('change', {bubbles: true}));",
+            [$selector, $value]
+        );
+        $setSelect('#rss_feeds_feed_items_0_contenttype_id', '2');
         $helper->wait(2);
-        $form['rss_feeds[feed_items][0][title]']->select('title');
+        $setSelect('#rss_feeds_feed_items_0_title', 'title');
         $form['rss_feeds[feed_items][0][subtree_path][location]']->getValue();
 
         $rssForm->submit();
@@ -84,13 +88,18 @@ class CreateRssFeedTest extends PantherTestCase
             $helper->waitFor('form');
             $policyForm = $policyCrawler->filter('form');
             $helper->wait(2);
-            $policyForm->form()['policy_create[policy]']->select('rss|read');
+            $setSelect('#policy_create_policy', 'rss|read');
             $policyForm->submit();
+            $helper->wait(2);
         }
 
         // Testing the Feed content
-        $helper->get('/rss/feed/'.self::FEED_URL_SLUG);
-        $source = $helper->client()->getPageSource();
+        // The browser downloads application/rss+xml instead of rendering it, so fetch it from the page
+        $source = $helper->client()->executeAsyncScript(
+            'const done = arguments[arguments.length - 1]; '.
+            'fetch(arguments[0]).then(r => r.text()).then(done);',
+            ['/rss/feed/'.self::FEED_URL_SLUG]
+        );
         self::assertStringContainsString('Test Feed', $source);
 
         // deleting the created feed

@@ -25,7 +25,7 @@ trait AskValidComponents
         string $questionStr,
         string $default,
         InputInterface $input,
-        OutputInterface $output
+        OutputInterface $output,
     ): array {
         $helper = $this->getHelper('question');
         $question = new Question($questionStr."? <fg=yellow>[$default]</> : ", $default);
@@ -53,7 +53,7 @@ trait AskValidComponents
     private function askValidComponent(
         string $questionStr,
         InputInterface $input,
-        OutputInterface $output
+        OutputInterface $output,
     ): Component {
         $helper = $this->getHelper('question');
         $question = new Question($questionStr.'? : ');

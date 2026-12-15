@@ -12,6 +12,8 @@
 
 namespace Novactive\EzMenuManager\Exception;
 
-class UnexpectedTypeException extends \Exception
+use Exception;
+
+class UnexpectedTypeException extends Exception
 {
 }

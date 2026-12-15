@@ -51,6 +51,7 @@ class ContentExtension extends AbstractExtension
             new TwigFunction('eznova_is_rich_text_really_empty', [$this, 'isRichTextReallyEmpty']),
         ];
     }
+
     public function contentByContentInfo(ContentInfo $contentInfo): Content
     {
         $location = $this->repository->getLocationService()->loadLocation($contentInfo->mainLocationId);

@@ -57,7 +57,7 @@ final class Documenter
         $mdFileContentLines = file($source);
 
         // we remove the cartouche
-        if (trim($mdFileContentLines[2] ?? '').trim($mdFileContentLines[11] ?? '') === '----'.'----') {
+        if ('--------' === trim($mdFileContentLines[2] ?? '').trim($mdFileContentLines[11] ?? '')) {
             \array_splice($mdFileContentLines, 2, 9);
         }
 
@@ -93,7 +93,7 @@ final class Documenter
         string $filePath,
         string $folder,
         string $from,
-        ?string $component = null
+        ?string $component = null,
     ): void {
         if (null === $component) {
             $markdownFolder = __DIR__.'/../../';
