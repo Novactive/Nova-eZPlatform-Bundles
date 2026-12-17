@@ -52,7 +52,7 @@ class ItemTransformer
     /**
      * @param object|string $objectOrClass
      *
-     * @throws \ReflectionException
+     * @throws ReflectionException
      *
      * @return string[]
      */
@@ -94,7 +94,7 @@ class ItemTransformer
     /**
      * @param mixed $value
      *
-     * @throws \ReflectionException
+     * @throws ReflectionException
      *
      * @return string[]
      */

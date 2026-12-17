@@ -22,7 +22,7 @@ use Throwable;
 class ProcessorAggregator extends AbstractProcessor implements ProcessorInterface
 {
     /**
-     * @throws \Throwable
+     * @throws Throwable
      */
     public function processItem($item): mixed
     {

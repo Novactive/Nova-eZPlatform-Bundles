@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AlmaviaCX\Bundle\IbexaImportExport\Salesforce;
 
+use JsonException;
 use RuntimeException;
 use Symfony\Component\Cache\Adapter\TagAwareAdapterInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -22,7 +23,7 @@ class SalesforceApiClient
      * @throws \Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
      * @throws SalesforceApiException
-     * @throws \JsonException
+     * @throws JsonException
      *
      * @return array<mixed, mixed>
      */
@@ -115,7 +116,7 @@ class SalesforceApiClient
      * @throws \Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
      * @throws SalesforceApiException
-     * @throws \JsonException
+     * @throws JsonException
      *
      * @return array<mixed, mixed>
      */

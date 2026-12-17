@@ -29,7 +29,7 @@ class IbexaContentUpdater extends AbstractIbexaContentHandler
         Checksum $checksum,
         int $ownerId = null,
         string $mainLanguageCode = 'eng-GB',
-        bool|null $hidden = null,
+        ?bool $hidden = null,
         bool $allowMove = false
     ): Content {
         $doUpdate = $this->doContentNeedUpdate($content, $checksum);
@@ -80,7 +80,7 @@ class IbexaContentUpdater extends AbstractIbexaContentHandler
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\BadStateException
      * @throws \Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException
      */
-    protected function handleLocations(Content $content, array $parentLocationIdList, bool|null $hidden): void
+    protected function handleLocations(Content $content, array $parentLocationIdList, ?bool $hidden): void
     {
         $existingLocations = $this->repository->getLocationService()->loadLocations($content->contentInfo);
         $locationsToKeep = [];
@@ -116,7 +116,7 @@ class IbexaContentUpdater extends AbstractIbexaContentHandler
         Location|int|string $parentLocationId,
         int|string $locationRemoteId,
         array $existingLocations,
-        bool|null $hidden
+        ?bool $hidden
     ): Location {
         if ($parentLocationId instanceof Location) {
             $parentLocationId = $parentLocationId->id;

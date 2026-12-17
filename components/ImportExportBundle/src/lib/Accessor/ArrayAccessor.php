@@ -33,7 +33,7 @@ class ArrayAccessor extends AbstractItemAccessor implements ItemAccessorInterfac
     /**
      * @param TKey $offset
      *
-     * @throws \Exception
+     * @throws Exception
      *
      * @return TValue
      */

@@ -10,13 +10,14 @@ use AlmaviaCX\Bundle\IbexaImportExport\Salesforce\SalesforceApiClient;
 use AlmaviaCX\Bundle\IbexaImportExport\Salesforce\SalesforceApiCredentials;
 use AlmaviaCX\Bundle\IbexaImportExport\Salesforce\SalesforceApiException;
 use Doctrine\Common\Collections\ArrayCollection;
+use JsonException;
 use SeekableIterator;
 
 /**
  * @implements ReaderIteratorInterface<int, ArrayAccessor>
  * @implements SeekableIterator<int, ArrayAccessor>
  */
-class SalesforceSoqlIterator implements ReaderIteratorInterface, \SeekableIterator
+class SalesforceSoqlIterator implements ReaderIteratorInterface, SeekableIterator
 {
     protected int $position = 0;
 
@@ -90,7 +91,7 @@ class SalesforceSoqlIterator implements ReaderIteratorInterface, \SeekableIterat
      * @throws \Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
      * @throws SalesforceApiException
-     * @throws \JsonException
+     * @throws JsonException
      *
      * @return array<mixed, mixed>
      */
@@ -109,7 +110,7 @@ class SalesforceSoqlIterator implements ReaderIteratorInterface, \SeekableIterat
      * @throws \Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface
      * @throws \Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface
      * @throws SalesforceApiException
-     * @throws \JsonException
+     * @throws JsonException
      * @throws \Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface
      *
      * @return array<mixed, mixed>
@@ -177,6 +178,7 @@ class SalesforceSoqlIterator implements ReaderIteratorInterface, \SeekableIterat
     }
 
     /**
+     * @throws \AlmaviaCX\Bundle\IbexaImportExport\Salesforce\SalesforceApiException
      * @return array<mixed, mixed>
      */
     protected function getResults(SoqlResultsIterator $iterator, int $queryOffset): array
@@ -200,9 +202,8 @@ class SalesforceSoqlIterator implements ReaderIteratorInterface, \SeekableIterat
                         $queryOffset
                     )
                 );
-            } else {
-                throw $e;
             }
+            throw $e;
         }
     }
 
@@ -213,8 +214,8 @@ class SalesforceSoqlIterator implements ReaderIteratorInterface, \SeekableIterat
         $queryId = null;
         $batchSize = null;
         if (
-            $nextRecordsUrl
-            && preg_match(
+            $nextRecordsUrl &&
+            preg_match(
                 '#/services/data/v([\d.]+)/query/([\w]+)-([\d]+)$#',
                 $nextRecordsUrl,
                 $matches

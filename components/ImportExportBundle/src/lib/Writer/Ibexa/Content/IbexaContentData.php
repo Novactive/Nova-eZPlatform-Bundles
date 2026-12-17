@@ -26,7 +26,7 @@ class IbexaContentData
     protected array $parentLocationIdList = [2];
     protected ?int $sectionId = null;
     protected int|null|DateTime $modificationDate = null;
-    protected bool|null $hidden = null;
+    protected ?bool $hidden = null;
     protected int $importMode = self::IMPORT_MODE_UPDATE_AND_CREATE_IF_NOT_EXISTS;
     protected bool $allowMoveOnUpdate = false;
     protected Checksum $checksum;
@@ -128,12 +128,12 @@ class IbexaContentData
         $this->modificationDate = $modificationDate;
     }
 
-    public function isHidden(): bool|null
+    public function isHidden(): ?bool
     {
         return $this->hidden;
     }
 
-    public function setHidden(bool|null $hidden): void
+    public function setHidden(?bool $hidden): void
     {
         $this->hidden = $hidden;
     }

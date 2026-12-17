@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace AlmaviaCX\Bundle\IbexaImportExport\Salesforce;
 
-class SalesforceApiException extends \Exception
+use Exception;
+use Throwable;
+
+class SalesforceApiException extends Exception
 {
     /**
      * @param array<string, mixed> $extendedErrorDetails
@@ -14,7 +17,7 @@ class SalesforceApiException extends \Exception
         protected array $extendedErrorDetails = [],
         string $message = '',
         int $code = 0,
-        ?\Throwable $previous = null,
+        ?Throwable $previous = null,
     ) {
         parent::__construct($message, $code, $previous);
     }

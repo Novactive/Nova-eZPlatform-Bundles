@@ -42,9 +42,9 @@ class PurgeExecutionsCommand extends Command
             'ISO 8601 formated date (ex: 2004-02-12T15:19:21+00:00)'
         );
         $this->addOption(
-                     'status',
-                     's',
-                     InputOption::VALUE_OPTIONAL,
+            'status',
+            's',
+            InputOption::VALUE_OPTIONAL,
             default: Execution::STATUS_COMPLETED
         );
 

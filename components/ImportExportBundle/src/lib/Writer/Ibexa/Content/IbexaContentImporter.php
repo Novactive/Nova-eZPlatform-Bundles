@@ -6,8 +6,8 @@ namespace AlmaviaCX\Bundle\IbexaImportExport\Writer\Ibexa\Content;
 
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Repository;
-use Throwable;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
+use Throwable;
 
 class IbexaContentImporter
 {

@@ -32,7 +32,7 @@ class IbexaTaxonomyImporter
      * @throws \Ibexa\Taxonomy\Exception\TaxonomyConfigurationNotFoundException
      * @throws \Ibexa\Taxonomy\Exception\TaxonomyEntryNotFoundException
      * @throws \Ibexa\Taxonomy\Exception\TaxonomyNotFoundException
-     * @throws \Throwable
+     * @throws Throwable
      *
      * @return array{action: ?string, taxonomyEntry: TaxonomyEntry}|null
      */

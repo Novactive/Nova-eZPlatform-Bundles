@@ -11,6 +11,7 @@ use AlmaviaCX\Bundle\IbexaImportExport\Job\Form\JobCreateFlow;
 use AlmaviaCX\Bundle\IbexaImportExport\Job\Job;
 use AlmaviaCX\Bundle\IbexaImportExport\Job\JobService;
 use AlmaviaCX\Bundle\IbexaImportExport\Workflow\WorkflowRegistry;
+use Exception;
 use Ibexa\Contracts\AdminUi\Controller\Controller;
 use Ibexa\Contracts\AdminUi\Notification\TranslatableNotificationHandlerInterface;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
@@ -105,7 +106,7 @@ class JobController extends Controller implements TranslationContainerInterface
                     return new RedirectResponse($this->generateUrl('import_export.job.view', [
                         'id' => $job->getId(),
                     ]));
-                } catch (\Exception $exception) {
+                } catch (Exception $exception) {
                     $this->notificationHandler->error(
                         /* @Ignore */
                         $exception->getMessage()

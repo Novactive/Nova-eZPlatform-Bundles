@@ -33,7 +33,7 @@ class IbexaContentCreator extends AbstractIbexaContentHandler
         string $languageCode = 'eng-GB',
         int $sectionId = null,
         int|DateTime $modificationDate = null,
-        bool|null $hidden = null
+        ?bool $hidden = null
     ): Content {
         $contentType = $this->repository->getContentTypeService()->loadContentTypeByIdentifier(
             $contentTypeIdentifier

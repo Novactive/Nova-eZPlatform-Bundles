@@ -14,6 +14,7 @@ services:
             - controller.service_arguments
 
     AlmaviaCX\Bundle\IbexaImportExportBundle\Controller\Admin\ExecutionController:
+        parent: Ibexa\Contracts\AdminUi\Controller\Controller
         autowire: true
         arguments:
             $formFactory: '@form.factory'
@@ -32,6 +33,7 @@ services:
             - controller.service_arguments
 
     AlmaviaCX\Bundle\IbexaImportExportBundle\Controller\Admin\ReaderController:
+        parent: Ibexa\Contracts\AdminUi\Controller\Controller
         autowire: true
         arguments:
             $workflowRegistry: '@AlmaviaCX\Bundle\IbexaImportExport\Workflow\WorkflowRegistry'
