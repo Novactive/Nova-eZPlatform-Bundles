@@ -31,6 +31,7 @@ final class NovaeZ2FAExtension extends Extension
     {
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
         $loader->load('services.yaml');
+        $loader->load('security_backport.yaml');
         $loader->load('default_settings.yaml');
 
         $configuration = new Configuration();

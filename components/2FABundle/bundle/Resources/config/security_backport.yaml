@@ -1,0 +1,16 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    # --- Backport of scheb/2fa security fixes (7.17.0 / 8.10.0) to 5.13.2 ---
+    Novactive\Bundle\eZ2FABundle\Security\TwoFactorAwareAuthenticatedVoter:
+        decorates: 'security.access.authenticated_voter'
+        arguments: ['@.inner']
+
+    Novactive\Bundle\eZ2FABundle\Security\TwoFactorThrottlingListener:
+        autoconfigure: false
+        arguments: ['%kernel.secret%']
+
+    Novactive\Bundle\eZ2FABundle\Listener\TwoFactorFirewallMismatchListener:
+        arguments: ['@security.firewall.map']

@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace Novactive\Bundle\eZ2FABundle;
 
 use LogicException;
+use Novactive\Bundle\eZ2FABundle\DependencyInjection\Compiler\TwoFactorSecurityCompilerPass;
 use Novactive\Bundle\eZ2FABundle\DependencyInjection\NovaeZ2FAExtension;
 use Novactive\Bundle\eZ2FABundle\DependencyInjection\Security\PolicyProvider;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -28,6 +29,7 @@ final class NovaeZ2FABundle extends Bundle
         parent::build($container);
         $eZExtension = $container->getExtension('ibexa');
         $eZExtension->addPolicyProvider(new PolicyProvider());
+        $container->addCompilerPass(new TwoFactorSecurityCompilerPass());
     }
 
     public function getContainerExtension()
