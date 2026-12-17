@@ -24,6 +24,40 @@ Novactive eZ 2FA Bundle provides two-factor authentication for your ezplatform/i
 
 Add the lib to your composer.json, run `composer require novactive/ez2fabundle` to refresh dependencies.
 
+### Security advisories (scheb/2fa 5.13.2)
+
+The bundle is pinned to `scheb/2fa-*` v5.13.2, which Composer blocks because of known advisories
+(fixed upstream in 7.17.0 / 8.10.0). The fixes are backported in this bundle (voter decorator, compiler pass,
+firewall-mismatch / throttling / email-code listeners), except PKSA-3462-pk9s-nfyv, which does not affect 5.x.
+The three `spomky-labs/otphp` advisories (PKSA-t85t-2sdq-9qvz, PKSA-qv5y-crcz-9nxw, PKSA-kbc7-dq62-pt7d) only concern
+parsing of provisioning URIs, which neither this bundle nor scheb/2fa 5.x does, so they are ignored too.
+The two `lcobucci/jwt` advisories (PKSA-gxrx-sxdy-684f ECDSA, PKSA-876w-myjj-h9h4 file-reference HMAC keys) are ignored too:
+scheb's trusted-device package signs with an in-memory HMAC-SHA256 key only.
+
+Composer only reads `config` from the **root** `composer.json`, so your project must ignore these advisories itself:
+
+```json
+"config": {
+    "policy": {
+        "advisories": {
+            "ignore-id": [
+                "PKSA-3zv8-2pry-gmyp",
+                "PKSA-66bn-x9rg-v8sb",
+                "PKSA-t9dw-whwk-frdj",
+                "PKSA-3462-pk9s-nfyv",
+                "PKSA-h4jw-3vfp-6m6r",
+                "PKSA-g6b5-74bb-mpwx",
+                "PKSA-t85t-2sdq-9qvz",
+                "PKSA-qv5y-crcz-9nxw",
+                "PKSA-kbc7-dq62-pt7d",
+                "PKSA-gxrx-sxdy-684f",
+                "PKSA-876w-myjj-h9h4"
+            ]
+        }
+    }
+}
+```
+
 ### Register the bundle
 
 Then inject the bundle in the `config\bundles.php` of your application.

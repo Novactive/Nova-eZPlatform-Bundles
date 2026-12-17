@@ -35,10 +35,30 @@
         "scheb/2fa-trusted-device": "v5.13.2",
         "scheb/2fa-backup-code":  "^v5.13.2",
         "scheb/2fa-email": "v5.13.2",
-        "bacon/bacon-qr-code": "^2.0"
+        "bacon/bacon-qr-code": "^2.0",
+        "symfony/security-bundle": "^5.4 || ^6.0"
     },
     "require-dev": {
         "phpunit/phpunit": "^9.5"
+    },
+    "config": {
+        "policy": {
+            "advisories": {
+                "ignore-id": [
+                    "PKSA-3zv8-2pry-gmyp",
+                    "PKSA-66bn-x9rg-v8sb",
+                    "PKSA-t9dw-whwk-frdj",
+                    "PKSA-3462-pk9s-nfyv",
+                    "PKSA-h4jw-3vfp-6m6r",
+                    "PKSA-g6b5-74bb-mpwx",
+                    "PKSA-t85t-2sdq-9qvz",
+                    "PKSA-qv5y-crcz-9nxw",
+                    "PKSA-kbc7-dq62-pt7d",
+                    "PKSA-gxrx-sxdy-684f",
+                    "PKSA-876w-myjj-h9h4"
+                ]
+            }
+        }
     },
     "autoload": {
         "psr-4": {
