@@ -189,7 +189,7 @@ class JobService
     }
 
     /**
-     * @return Collection<string, ExecutionRecord>|Selectable<string, ExecutionRecord>
+     * @return Collection<int, ExecutionRecord>|Selectable<int, ExecutionRecord>
      */
     public function getJobExecutionLogs(Execution $execution, ?int $level = null): Collection|Selectable
     {

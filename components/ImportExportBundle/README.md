@@ -46,4 +46,26 @@ CREATE TABLE import_export_execution
   ENGINE = InnoDB;
 
 ```
+
+# Update ExecutionRecord primary key (ULID => INT)
+
+`ExecutionRecord` no longer uses a ULID primary key nor the `identifier` column.
+Get the exact index names with `bin/console doctrine:schema:update --dump-sql`, then:
+
+```mysql
+-- run each statement separately
+ALTER TABLE import_export_execution_record
+    DROP PRIMARY KEY,
+    CHANGE id old_id BINARY(16) NOT NULL, -- use the real type from SHOW CREATE TABLE
+    ADD COLUMN id INT AUTO_INCREMENT NOT NULL PRIMARY KEY FIRST,
+    ADD INDEX execution_level_idx (execution_id, level);
+
+ALTER TABLE import_export_execution_record
+    DROP INDEX UNIQ_<hash>, -- identifier index
+    DROP COLUMN identifier,
+    DROP COLUMN old_id,
+    DROP INDEX IDX_<hash>; -- old execution_id index
+```
+The table is rebuilt: purge old executions first on big tables.
+
 TODO : migration command

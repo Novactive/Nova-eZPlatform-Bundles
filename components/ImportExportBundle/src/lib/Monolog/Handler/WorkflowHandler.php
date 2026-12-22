@@ -8,7 +8,6 @@ use AlmaviaCX\Bundle\IbexaImportExport\Execution\ExecutionRecord;
 use BadMethodCallException;
 use Monolog\Handler\AbstractProcessingHandler;
 use Monolog\Logger;
-use Symfony\Component\Uid\Ulid;
 
 /**
  * @phpstan-import-type Record from \Monolog\Logger
@@ -133,10 +132,7 @@ class WorkflowHandler extends AbstractProcessingHandler
      */
     protected function write(array $record): void
     {
-        $jobRecord = new ExecutionRecord(
-            new Ulid(),
-            $record
-        );
+        $jobRecord = new ExecutionRecord($record);
         $this->recordsByLevel[$record['level']][] = $jobRecord;
         $this->records[] = $jobRecord;
     }

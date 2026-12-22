@@ -21,8 +21,8 @@
         {% endset %}
         {% set message %}
             {% if log.record.context.exception is defined %}
-                <a data-bs-toggle="collapse" href="#{{ log.id }}" role="button" aria-expanded="false" aria-controls="{{ log.id }}">{{ log.record.message }}</a>
-                <div class="collapse multi-collapse" id="{{ log.id }}">
+                <a data-bs-toggle="collapse" href="#log-{{ log.id }}" role="button" aria-expanded="false" aria-controls="log-{{ log.id }}">{{ log.record.message }}</a>
+                <div class="collapse multi-collapse" id="log-{{ log.id }}">
                     <pre>{{ log.record.context.exception }}</pre>
                 </div>
             {% else %}

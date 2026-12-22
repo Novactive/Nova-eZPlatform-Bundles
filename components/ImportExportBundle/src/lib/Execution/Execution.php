@@ -41,11 +41,10 @@ class Execution
      *     mappedBy="execution",
      *     cascade={"persist", "remove"},
      *     orphanRemoval=true,
-     *     fetch="EXTRA_LAZY",
-     *     indexBy="identifier"
+     *     fetch="EXTRA_LAZY"
      * )
      *
-     * @var Collection<string, ExecutionRecord>
+     * @var Collection<int, ExecutionRecord>
      */
     protected Collection $loggerRecords;
 
@@ -114,7 +113,7 @@ class Execution
     }
 
     /**
-     * @return Collection<string, ExecutionRecord>
+     * @return Collection<int, ExecutionRecord>
      */
     public function getLoggerRecords(): Collection
     {
@@ -122,7 +121,7 @@ class Execution
     }
 
     /**
-     * @return \Doctrine\Common\Collections\Selectable<string, ExecutionRecord>|null
+     * @return \Doctrine\Common\Collections\Selectable<int, ExecutionRecord>|null
      */
     public function getRecordsForLevel(int $level): ?Selectable
     {
@@ -157,7 +156,7 @@ class Execution
     {
         if (null === $record->getExecution()) {
             $record->setExecution($this);
-            $this->loggerRecords->set($record->getIdentifier(), $record);
+            $this->loggerRecords->add($record);
         }
     }
 
