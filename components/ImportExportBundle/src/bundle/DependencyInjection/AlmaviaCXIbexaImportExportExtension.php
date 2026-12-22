@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AlmaviaCX\Bundle\IbexaImportExportBundle\DependencyInjection;
 
+use Exception;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -14,6 +15,11 @@ use Symfony\Component\Yaml\Yaml;
 
 class AlmaviaCXIbexaImportExportExtension extends Extension implements PrependExtensionInterface
 {
+    /**
+     * @param mixed[] $configs
+     *
+     * @throws Exception
+     */
     public function load(array $configs, ContainerBuilder $container): void
     {
         $loader = new YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
@@ -29,7 +35,9 @@ class AlmaviaCXIbexaImportExportExtension extends Extension implements PrependEx
         $loader->load('item_value_transformer/transformers.yaml');
         $loader->load('workflow/component.yaml');
         $loader->load('workflow/job.yaml');
+        $loader->load('workflow/execution.yaml');
         $loader->load('workflow/workflow.yaml');
+        $loader->load('rest.yaml');
 
         $activatedBundles = array_keys($container->getParameter('kernel.bundles'));
         if (interface_exists('Symfony\Component\Messenger\MessageBusInterface')) {
