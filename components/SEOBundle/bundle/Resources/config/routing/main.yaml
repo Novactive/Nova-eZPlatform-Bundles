@@ -1,8 +1,15 @@
+# Top-level controllers only: sub-directories are not scanned
 _novaezseoRoutes:
-    resource: "@NovaeZSEOBundle/Controller/"
+    resource: "@NovaeZSEOBundle/Controller/*Controller.php"
     type:     annotation
     prefix:   /
 
+# Admin controllers are listed one by one: the BulkEditController routes are optional and loaded with their prefix by
+# the novaseo_bulk_edit loader below
 _novaezseo_admin_ui:
-    resource: "@NovaeZSEOBundle/Controller/Admin"
+    resource: "@NovaeZSEOBundle/Controller/Admin/RedirectController.php"
     type:     annotation
+
+_novaezseo_bulk_edit:
+    resource: '.'
+    type: novaseo_bulk_edit

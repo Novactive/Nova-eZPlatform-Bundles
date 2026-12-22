@@ -14,6 +14,7 @@ namespace Novactive\Bundle\eZSEOBundle\Listener;
 
 use Ibexa\AdminUi\Menu\Event\ConfigureMenuEvent;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
+use Knp\Menu\ItemInterface;
 
 class AdminTopMenu
 {
@@ -26,19 +27,10 @@ class AdminTopMenu
         if (!$this->permissionResolver->hasAccess('novaseobundle.redirects', 'view')) {
             return;
         }
-        $menu = $event->getMenu();
-        $menu->addChild(
-            'nova_create_redirect'
-        )
-            ->setLabel('menu.main_menu.header')
-            ->setExtra('translation_domain', 'redirect')
-            ->setExtra('bottom_item', true)
-            ->setExtra('icon', 'move')
-            ->setExtra('orderNumber', 150)
-            ->setAttribute('data-tooltip-placement', 'right')
-            ->setAttribute('data-tooltip-extra-class', 'ibexa-tooltip--info-neon');
-
-        $contentMenu = $menu['nova_create_redirect'];
+        $contentMenu = self::getSeoMenu($event->getMenu())
+            ->addChild('nova_seo_redirect')
+            ->setLabel('menu.main_menu.redirect')
+            ->setExtra('translation_domain', 'redirect');
 
         $contentMenu
             ->addChild(
@@ -70,5 +62,20 @@ class AdminTopMenu
             ->setLabel('menu.main_menu.history.import')
             ->setExtra('translation_domain', 'redirect')
         ;
+    }
+
+    /**
+     * The "SEO" folder of the side menu, created on first use.
+     */
+    public static function getSeoMenu(ItemInterface $menu): ItemInterface
+    {
+        return $menu->getChild('nova_create_redirect') ?? $menu->addChild('nova_create_redirect')
+            ->setLabel('menu.main_menu.header')
+            ->setExtra('translation_domain', 'redirect')
+            ->setExtra('bottom_item', true)
+            ->setExtra('icon', 'earth-access')
+            ->setExtra('orderNumber', 150)
+            ->setAttribute('data-tooltip-placement', 'right')
+            ->setAttribute('data-tooltip-extra-class', 'ibexa-tooltip--info-neon');
     }
 }

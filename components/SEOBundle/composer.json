@@ -33,6 +33,14 @@
         "ext-json": "*",
         "ibexa/core": "^4.6"
     },
+    "require-dev": {
+        "ibexa/messenger": "^4.6",
+        "phpoffice/phpspreadsheet": "^5.12"
+    },
+    "suggest": {
+        "ibexa/messenger": "Optional: asynchronous processing for the bulk metadata edit feature (feature disabled without it)",
+        "phpoffice/phpspreadsheet": "Optional: XLSX import/export for the bulk metadata edit feature (feature disabled without it)"
+    },
     "autoload": {
         "psr-4": {
             "Novactive\\Bundle\\eZSEOBundle\\": "bundle"

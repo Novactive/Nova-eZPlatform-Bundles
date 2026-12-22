@@ -348,3 +348,77 @@ Options: `--base-url`, `--max-hops` (5), `--timeout` (10), `--concurrency` (10),
 Statuses: `OK`, `CHAIN` (warning), `LOOP`, `WRONG_STATUS`, `WRONG_LOCATION`, `BROKEN_DESTINATION`,
 `HTTP_ERROR`, `SKIPPED` (source contains `*`). Exit code is 1 if any status other than
 `OK`, `CHAIN`, `SKIPPED` is found.
+
+## Bulk metadata edit
+
+Update the SEO metas of many pages at once by uploading an XLSX file in the back office (menu SEO > Metadata >
+"Bulk metadata edit", page `/novaseo/bulk-edit`). This is an optional feature, see
+[INSTALL.md](INSTALL.md#optional-bulk-metadata-edit).
+
+### Workflow
+
+1. Upload the file (it is not stored).
+2. A background worker matches the URLs, validates the values and computes the changes.
+3. A notification tells the editor the request is ready. Nothing changes until it is confirmed.
+4. On confirm, the changes are published in the background as new versions, attributed to the editor, who is
+   notified of the result.
+
+Each request can be opened to see old and new values and the outcome of every row, and its rejected or failed rows
+can be downloaded as `errors.xlsx`.
+
+### File format
+
+Use the "Download example" link of the upload screen to get a file matching the project's metas.
+
+* Only the first sheet of an `.xlsx` file is read.
+* Row 1 holds the headers: `url` (mandatory) and configured meta identifiers, in any order and case. A missing
+  `url` or an unknown header rejects the whole file.
+* A second row starting with `URL (hint)` is skipped.
+* `url` must be absolute. Query string, fragment and trailing slash are ignored, redirects are not followed.
+* An **empty cell leaves the meta unchanged**: values cannot be erased.
+* Boolean metas accept `1` or `0`.
+* A row is rejected on its own, the others are still applied: invalid value, URL matching no content, content
+  without a SEO metas field, or same content and language as another row (both are rejected).
+
+### URL resolution
+
+The host of the URL selects the siteaccess, whose tree root is prepended to the path. The URL also gives the
+language.
+
+* With host-based matching (`Map\Host`, `HostElement`, custom matcher), a host that is not listed is rejected as
+  unknown, including for the default siteaccess.
+* Otherwise (`URIElement`, `URIText`, `Map\URI`, `Map\Port`), any host is accepted.
+
+### Worker
+
+Requests only progress while the Ibexa Messenger worker runs
+(see [Ibexa background tasks](https://doc.ibexa.co/en/4.6/infrastructure_and_maintenance/background_tasks/)).
+Do **not** set `EZPUBLISH_SITEACCESS` for it: every URL would resolve to an unknown host. A request without progress
+for `stalled_after_minutes` is shown as **stalled**.
+
+### Permissions
+
+Nothing is granted by default. Module `novaseobundle.bulk_edit`:
+
+* `create`: upload, confirm or cancel one's own requests and see them.
+* `view_all`: see the requests of all editors.
+
+Changes are applied with the editor's rights: a content the editor cannot edit or publish is marked `failed`. A
+request cannot be confirmed once its editor is deleted or loses `create`.
+
+### Configuration
+
+Siteaccess-aware, with these defaults:
+
+```yml
+nova_ezseo:
+    system:
+        default:
+            bulk_edit:
+                max_rows: 10000            # maximum number of rows in a file
+                max_file_size: 10M         # Symfony-style size: 512k, 10M, 1G
+                history_size: 50           # number of requests kept, oldest removed first
+                expire_after_days: 7       # unconfirmed requests expire after this delay
+                batch_size: 50             # rows processed per batch by the worker
+                stalled_after_minutes: 30  # delay without progress before a request is shown as stalled
+```

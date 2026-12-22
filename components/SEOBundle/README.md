@@ -24,6 +24,10 @@ Presentation and documentation available here : [http://novactive.github.io/Nova
 
 [Implemented](documentation/FEATURES.md)
 
+* **Bulk metadata edit** (optional): update the SEO metas of many pages from an XLSX file, matched by URL,
+  with a confirmation step before anything is changed. Requires `ibexa/messenger` and `phpoffice/phpspreadsheet`;
+  it stays disabled without them. See [Bulk metadata edit](documentation/USAGE.md#bulk-metadata-edit).
+
 ## Usage and installation instructions
 
 [Usage](documentation/USAGE.md)

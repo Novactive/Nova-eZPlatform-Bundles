@@ -60,6 +60,12 @@ class NovaeZSEOExtension extends Extension implements PrependExtensionInterface
         $loader->load('default_settings.yml');
         $loader->load('admin_ui/services.yml');
 
+        $bulkEditEnabled = BulkEditAvailability::isEnabled($container->getParameter('kernel.bundles'));
+        $container->setParameter('novaseo.bulk_edit.enabled', $bulkEditEnabled);
+        if ($bulkEditEnabled) {
+            $loader->load('services_bulk_edit.yml');
+        }
+
         $processor = new ConfigurationProcessor($container, 'nova_ezseo');
         $processor->mapSetting('fieldtype_metas_identifier', $config);
         $processor->mapSetting('fieldtype_metas', $config);
@@ -77,6 +83,7 @@ class NovaeZSEOExtension extends Extension implements PrependExtensionInterface
         $processor->mapConfigArray('sitemap_includes', $config, ContextualizerInterface::MERGE_FROM_SECOND_LEVEL);
         $processor->mapConfigArray('robots_disallow', $config);
         $processor->mapConfigArray('robots', $config, ContextualizerInterface::MERGE_FROM_SECOND_LEVEL);
+        $processor->mapConfigArray('bulk_edit', $config, ContextualizerInterface::MERGE_FROM_SECOND_LEVEL);
 
         if ($container->hasParameter('novactive.novaseobundle.admin_user_id')) {
             $container->setParameter(

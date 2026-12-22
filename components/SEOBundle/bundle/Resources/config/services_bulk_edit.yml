@@ -1,0 +1,138 @@
+# Services of the optional bulk metadata edit feature.
+# This file is loaded by NovaeZSEOExtension::load() ONLY when novaseo.bulk_edit.enabled is true
+# (Ibexa Messenger bundle + PhpSpreadsheet available), never from services.yml.
+# Every service, message handler, listener or controller of the feature is registered here.
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+        bind:
+            $entityManager: "@novaezeo.doctrine.entity_manager"
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\BulkEditSettings: ~
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Analysis\RowValidator:
+        arguments:
+            $formFactory: '@form.factory'
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Request\RequestStateMachine: ~
+
+    Novactive\Bundle\eZSEOBundle\Messenger\BulkEditMessageProvider: ~
+
+    # Resolves absolute URLs to content: host -> siteaccess -> tree root -> alias lookup.
+    # Keep it shared so its per-siteaccess root alias cache is reused across batches.
+    Novactive\Bundle\eZSEOBundle\Core\Url\UrlMatcher:
+        arguments:
+            $siteAccessMatchConfig: '%ibexa.site_access.match_config%'
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Spreadsheet\RequestFileReader: ~
+
+    Novactive\Bundle\eZSEOBundle\Form\Type\BulkEditUploadType: ~
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Request\RequestCreator:
+        arguments:
+            $bus: '@ibexa.messenger.bus'
+
+    Novactive\Bundle\eZSEOBundle\Core\FieldType\Metas\MetasFieldLocator: ~
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Analysis\RequestAnalyser: ~
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Request\RequestNotifier: ~
+
+    # One renderer per notification type: each type needs its own label in the notifications type filter.
+    novaseo.bulk_edit.notification_renderer.confirm:
+        class: Novactive\Bundle\eZSEOBundle\Notification\BulkEditNotificationRenderer
+        arguments:
+            $type: !php/const Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Request\RequestNotifier::TYPE_CONFIRM
+        tags:
+            - { name: ibexa.notification.renderer, alias: novaseo_bulk_confirm }
+
+    novaseo.bulk_edit.notification_renderer.done:
+        class: Novactive\Bundle\eZSEOBundle\Notification\BulkEditNotificationRenderer
+        arguments:
+            $type: !php/const Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Request\RequestNotifier::TYPE_DONE
+        tags:
+            - { name: ibexa.notification.renderer, alias: novaseo_bulk_done }
+
+    novaseo.bulk_edit.notification_renderer.failed:
+        class: Novactive\Bundle\eZSEOBundle\Notification\BulkEditNotificationRenderer
+        arguments:
+            $type: !php/const Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Request\RequestNotifier::TYPE_FAILED
+        tags:
+            - { name: ibexa.notification.renderer, alias: novaseo_bulk_failed }
+
+    Novactive\Bundle\eZSEOBundle\Listener\BulkEditMenu:
+        tags:
+            - { name: kernel.event_listener, event: "ezplatform_admin_ui.menu_configure.main_menu", method: "onMenuConfigure", priority: -100 }
+
+    Novactive\Bundle\eZSEOBundle\MessageHandler\AnalyseBulkEditRequestHandler:
+        autoconfigure: false
+        arguments:
+            $bus: '@ibexa.messenger.bus'
+            $logger: '@logger'
+        tags:
+            - { name: messenger.message_handler, bus: ibexa.messenger.bus }
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\History\HistoryPruner: ~
+
+    Novactive\Bundle\eZSEOBundle\MessageHandler\PruneBulkEditRequestHandler:
+        autoconfigure: false
+        tags:
+            - { name: messenger.message_handler, bus: ibexa.messenger.bus }
+
+    Novactive\Bundle\eZSEOBundle\Controller\Admin\BulkEditController:
+        parent: Ibexa\Contracts\AdminUi\Controller\Controller
+        public: true
+        tags: ['controller.service_arguments']
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Request\RequestAccessChecker: ~
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Request\RequestDecider:
+        arguments:
+            $bus: '@ibexa.messenger.bus'
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Request\RequestPager: ~
+
+    Novactive\Bundle\eZSEOBundle\Twig\BulkEditExtension: ~
+
+    # Ibexa Messenger runs every handler inside Repository::sudo(): the shared PermissionResolver then grants
+    # everything. This dedicated instance is never in sudo mode and checks the rights of the request author.
+    novaseo.bulk_edit.author_permission_resolver:
+        class: Ibexa\Core\Repository\Permission\PermissionResolver
+        arguments:
+            $roleDomainMapper: '@Ibexa\Core\Repository\Mapper\RoleDomainMapper'
+            $limitationService: '@Ibexa\Core\Repository\Permission\LimitationService'
+            $userHandler: '@Ibexa\Contracts\Core\Persistence\User\Handler'
+            $configResolver: '@ibexa.config.resolver'
+            $policyMap: '%ibexa.api.role.policy_map%'
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Apply\MetasValueUpdater: ~
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Apply\RowApplier:
+        arguments:
+            # same instance as RequestApplier: it sets the request author on it, this one checks the rights
+            $authorPermissionResolver: '@novaseo.bulk_edit.author_permission_resolver'
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Apply\RequestApplier:
+        arguments:
+            $permissionResolver: '@Ibexa\Contracts\Core\Repository\PermissionResolver'
+            $lockFactory: '@?ibexa.messenger.lock_factory'
+            $authorPermissionResolver: '@novaseo.bulk_edit.author_permission_resolver'
+
+    Novactive\Bundle\eZSEOBundle\MessageHandler\ApplyBulkEditRequestHandler:
+        autoconfigure: false
+        arguments:
+            $bus: '@ibexa.messenger.bus'
+        tags:
+            - { name: messenger.message_handler, bus: ibexa.messenger.bus }
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\History\StalledRequestDetector: ~
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Spreadsheet\ExampleFileGenerator:
+        arguments:
+            $siteAccessMatchConfig: '%ibexa.site_access.match_config%'
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Spreadsheet\ErrorFileGenerator: ~
+
+    Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Request\AuthorResolver: ~

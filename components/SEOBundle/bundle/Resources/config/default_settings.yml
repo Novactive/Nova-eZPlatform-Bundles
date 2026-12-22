@@ -1,4 +1,12 @@
 parameters:
+    # Bulk metadata edit
+    nova_ezseo.default.bulk_edit:
+        max_rows: 10000
+        max_file_size: '10M'
+        history_size: 50
+        expire_after_days: 7
+        batch_size: 50
+        stalled_after_minutes: 30
     nova_ezseo.default.robots_disallow: []
     nova_ezseo.default.robots:
         sitemap:

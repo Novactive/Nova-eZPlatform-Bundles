@@ -1,0 +1,138 @@
+bulk_edit:
+  menu:
+    group: "Metadata"
+    label: "Bulk metadata edit"
+    history: "History"
+  page:
+    list_title: "Bulk metadata edit"
+    show_title: "Bulk metadata edit #%id%"
+    history_title: "History"
+  upload:
+    header: "New bulk metadata edit"
+    label:
+      file: "File"
+    help: "Upload an XLSX file with a url column and one column per meta to edit."
+    submit: "Upload"
+    download_example: "Download example file"
+  list:
+    empty: "No bulk metadata edit yet."
+    column:
+      date: "Date"
+      author: "Author"
+      file: "File"
+      status: "Status"
+      counts: "Rows"
+      errors: "Errors"
+      progress: "Progress"
+    action:
+      show: "View"
+  status:
+    pending_analysis: "Pending analysis"
+    analysing: "Analysing"
+    awaiting_confirmation: "Awaiting confirmation"
+    queued: "Queued"
+    processing: "Processing"
+    completed: "Completed"
+    partially_failed: "Partially failed"
+    failed: "Failed"
+    cancelled: "Cancelled"
+    expired: "Expired"
+    stalled: "Stalled"
+  row_status:
+    pending: "Pending"
+    matched: "Matched"
+    unmatched: "Unmatched"
+    invalid: "Invalid"
+    duplicate: "Duplicate"
+    applied: "Applied"
+    unchanged: "Unchanged"
+    failed: "Failed"
+  confirm:
+    title: "Review the changes"
+    info: "Check the changes below, then confirm to apply them or cancel the request."
+    confirm: "Confirm"
+    cancel: "Cancel"
+    old_value: "Old value"
+    new_value: "New value"
+    errors: "Errors"
+    no_changes: "No changes to apply."
+  notification:
+    type_label:
+      confirm: "Bulk metadata edit: confirmation needed"
+      done: "Bulk metadata edit: finished"
+      failed: "Bulk metadata edit: failed"
+    confirm: "Bulk metadata edit #%id% is ready for confirmation"
+    done: "Bulk metadata edit #%id% is finished"
+    failed: "Bulk metadata edit #%id% has failed"
+  worker_hint: "Requests stay pending: check that the Ibexa Messenger worker is running"
+  error:
+    absolute_url_required: "An absolute URL is required"
+    unknown_host: 'Unknown host "%host%"'
+    unknown_meta: 'Unknown meta "%meta%"'
+    invalid_value: 'Invalid value for "%meta%": %detail%'
+    content_not_found: "Content not found"
+    content_no_metas: "The content has no metas field"
+    duplicate_row: "Duplicate row"
+    apply_failed: "The update failed: %detail%"
+    unknown_columns: "Unknown column(s): %columns%"
+    missing_url_column: "Missing url column"
+    file_too_large: "File too large"
+    too_many_rows: "Too many rows (max %max%)"
+    no_rows: "No data row found in the file"
+    author_not_found: "The author of the request (user #%id%) no longer exists."
+    all_rows_failed: "None of the rows could be applied."
+    analysis_failed: "The analysis of the request failed unexpectedly. Please check the logs."
+    application_failed: "The application of the request failed unexpectedly. Please check the logs."
+    invalid_boolean: "%meta%: the value must be 1 or 0"
+    not_readable_xlsx: "Not a readable XLSX file"
+    permission_denied: "Permission denied for this content"
+  summary:
+    author: "Author"
+    total: "Total"
+    matched: "Matched"
+    errors: "Errors"
+    applied: "Applied"
+    unchanged: "Unchanged"
+    failed: "Failed"
+  errors_download: "Download the error file"
+  filter:
+    all: "All"
+  show:
+    view_changes: "View changes (%count%)"
+    changes_title: "Changes of line %line%"
+    no_rows_for_status: "No rows with this status."
+    column:
+      meta: "Meta"
+      line: "Line"
+      url: "URL"
+      content: "Content"
+      language: "Language"
+      siteaccess: "Siteaccess"
+      changes: "Changes"
+      reason: "Reason"
+
+  flash:
+    created: "Request created. Analysis is running in the background."
+    confirmed: "Request confirmed. The update is queued."
+    cancelled: "Request cancelled."
+    cannot_confirm: "This request can no longer be confirmed."
+    author_cannot_confirm: "This request cannot be confirmed: its author no longer has the permission to edit metas in bulk, or no longer exists."
+    cannot_cancel: "This request can no longer be cancelled."
+  example:
+    help:
+      column:
+        identifier: "Identifier (column header)"
+        label: "Label"
+        type: "Type"
+        accepted: "Accepted values"
+      accepted:
+        text: "Free text"
+        boolean: "1 (yes) or 0 (no)"
+        select: "One of: %values%"
+        jsonld: "Valid JSON-LD (JSON object or array)"
+      rules: "Rules"
+      rule:
+        absolute_url: "The url column must contain absolute URLs (https://host/path); the host selects the site. Query string, fragment and trailing slash are ignored."
+        empty_cell: "An empty cell leaves the current value unchanged."
+        headers: "Column headers must be the identifiers listed above (case-insensitive); the order is free."
+        hint_row: "Row 2 of the Metas sheet is a hint row (first cell \"URL (hint)\"); it is ignored on import. The two sample rows are illustrations: replace or delete them."
