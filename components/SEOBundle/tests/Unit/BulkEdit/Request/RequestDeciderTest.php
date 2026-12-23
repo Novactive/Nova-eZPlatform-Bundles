@@ -11,12 +11,14 @@ use Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Request\RequestStateMachine;
 use Novactive\Bundle\eZSEOBundle\Entity\BulkEditRequest;
 use Novactive\Bundle\eZSEOBundle\Message\ApplyBulkEditRequest;
 use Novactive\Bundle\eZSEOBundle\Message\PruneBulkEditRequests;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 
+#[AllowMockObjectsWithoutExpectations]
 class RequestDeciderTest extends TestCase
 {
     private MockObject&EntityManagerInterface $entityManager;

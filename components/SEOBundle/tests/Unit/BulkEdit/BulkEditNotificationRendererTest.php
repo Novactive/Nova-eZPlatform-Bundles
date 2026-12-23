@@ -36,20 +36,20 @@ class BulkEditNotificationRendererTest extends TestCase
         $router->expects(self::once())->method('generate')
             ->with('novaseo_bulk_edit_show', ['id' => 7])->willReturn('/bulk/7');
         $renderer = new BulkEditNotificationRenderer(
-            $this->createMock(Environment::class),
+            $this->createStub(Environment::class),
             $router,
             new RequestStack(),
-            $this->createMock(TranslatorInterface::class)
+            $this->createStub(TranslatorInterface::class)
         );
 
         self::assertSame('/bulk/7', $renderer->generateUrl($this->notification('novaseo_bulk_done')));
         $router2 = $this->createMock(UrlGeneratorInterface::class);
         $router2->expects(self::never())->method('generate');
         $renderer2 = new BulkEditNotificationRenderer(
-            $this->createMock(Environment::class),
+            $this->createStub(Environment::class),
             $router2,
             new RequestStack(),
-            $this->createMock(TranslatorInterface::class)
+            $this->createStub(TranslatorInterface::class)
         );
         self::assertNull($renderer2->generateUrl($this->notification('novaseo_bulk_done', [])));
     }
@@ -69,7 +69,7 @@ class BulkEditNotificationRendererTest extends TestCase
 
         $renderer = new BulkEditNotificationRenderer(
             $twig,
-            $this->createMock(UrlGeneratorInterface::class),
+            $this->createStub(UrlGeneratorInterface::class),
             new RequestStack(),
             $translator
         );
@@ -92,9 +92,9 @@ class BulkEditNotificationRendererTest extends TestCase
 
         $renderer = new BulkEditNotificationRenderer(
             $twig,
-            $this->createMock(UrlGeneratorInterface::class),
+            $this->createStub(UrlGeneratorInterface::class),
             $requestStack,
-            $this->createMock(TranslatorInterface::class)
+            $this->createStub(TranslatorInterface::class)
         );
 
         self::assertSame('<html>', $renderer->render($this->notification('novaseo_bulk_done')));
@@ -116,8 +116,8 @@ class BulkEditNotificationRendererTest extends TestCase
         $translator->expects(self::once())->method('trans')
             ->with($key, [], 'bulk_edit')->willReturn('Label');
         $arguments = [
-            $this->createMock(Environment::class),
-            $this->createMock(UrlGeneratorInterface::class),
+            $this->createStub(Environment::class),
+            $this->createStub(UrlGeneratorInterface::class),
             new RequestStack(),
             $translator,
         ];

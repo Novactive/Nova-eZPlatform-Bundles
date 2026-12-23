@@ -13,7 +13,7 @@ class MetasConfigTest extends TestCase
     private function config(?array $metas): MetasConfig
     {
         $resolver = $this->createMock(ConfigResolverInterface::class);
-        $resolver->method('getParameter')->with('fieldtype_metas', 'nova_ezseo')->willReturn($metas);
+        $resolver->expects(self::atLeastOnce())->method('getParameter')->with('fieldtype_metas', 'nova_ezseo')->willReturn($metas);
 
         return new MetasConfig($resolver);
     }

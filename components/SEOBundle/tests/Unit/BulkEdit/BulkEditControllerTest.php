@@ -25,6 +25,7 @@ use Novactive\Bundle\eZSEOBundle\Message\PruneBulkEditRequests;
 use Novactive\Bundle\eZSEOBundle\Tests\Support\BulkEditSettingsTrait;
 use Pagerfanta\Adapter\ArrayAdapter;
 use Pagerfanta\Pagerfanta;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
@@ -52,6 +53,7 @@ use Twig\Environment;
  * @SuppressWarnings(PHPMD.TooManyPublicMethods)
  * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
  */
+#[AllowMockObjectsWithoutExpectations]
 class BulkEditControllerTest extends TestCase
 {
     use BulkEditSettingsTrait;

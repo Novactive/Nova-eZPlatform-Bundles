@@ -27,7 +27,7 @@ class BulkEditMenuTest extends TestCase
      */
     private function buildMenu(array $grants): \Knp\Menu\ItemInterface
     {
-        $resolver = $this->createMock(PermissionResolver::class);
+        $resolver = $this->createStub(PermissionResolver::class);
         $resolver->method('hasAccess')->willReturnCallback(
             static fn (string $module, string $function) => $grants[$function] ?? false
         );

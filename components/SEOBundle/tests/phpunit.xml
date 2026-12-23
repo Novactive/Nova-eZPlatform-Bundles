@@ -1,26 +1,26 @@
-<phpunit colors="true" stopOnFailure="false" backupGlobals="false" bootstrap="../../../tests/bootstrap.php">
-    <testsuites>
-        <testsuite name="SEOBundle">
-            <directory>./Tests/</directory>
-            <directory>./Unit/</directory>
-        </testsuite>
-    </testsuites>
-
-    <filter>
-        <whitelist>
-            <directory>./</directory>
-            <exclude>
-                <directory>./Tests</directory>
-            </exclude>
-        </whitelist>
-    </filter>
-    <php>
-        <env name="APP_ENV" value="test" force="true"/>
-        <env name="KERNEL_CLASS" value="App\Kernel"/>
-        <env name="UNIT_TESTS" value="true"/>
-        <env name="SYMFONY_DEPRECATIONS_HELPER" value="verbose=0"/>
-    </php>
-    <extensions>
-        <extension class="Symfony\Component\Panther\ServerExtension"/>
-    </extensions>
+<?xml version="1.0"?>
+<phpunit colors="true" stopOnFailure="false" backupGlobals="false" bootstrap="../../../tests/bootstrap.php" cacheDirectory=".phpunit.cache">
+  <testsuites>
+    <testsuite name="SEOBundle">
+      <directory>./Tests/</directory>
+      <directory>./Unit/</directory>
+    </testsuite>
+  </testsuites>
+  <php>
+    <env name="APP_ENV" value="test" force="true"/>
+    <env name="KERNEL_CLASS" value="App\Kernel"/>
+    <env name="UNIT_TESTS" value="true"/>
+    <env name="SYMFONY_DEPRECATIONS_HELPER" value="verbose=0"/>
+  </php>
+  <extensions>
+    <bootstrap class="Symfony\Component\Panther\ServerExtension"/>
+  </extensions>
+  <source>
+    <include>
+      <directory>./</directory>
+    </include>
+    <exclude>
+      <directory>./Tests</directory>
+    </exclude>
+  </source>
 </phpunit>

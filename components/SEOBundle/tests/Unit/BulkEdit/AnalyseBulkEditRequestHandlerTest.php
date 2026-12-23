@@ -23,6 +23,7 @@ use Novactive\Bundle\eZSEOBundle\Message\AnalyseBulkEditRequest;
 use Novactive\Bundle\eZSEOBundle\Message\PruneBulkEditRequests;
 use Novactive\Bundle\eZSEOBundle\MessageHandler\AnalyseBulkEditRequestHandler;
 use Novactive\Bundle\eZSEOBundle\Tests\Support\BulkEditSettingsTrait;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -30,6 +31,7 @@ use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Messenger\Stamp\DelayStamp;
 
+#[AllowMockObjectsWithoutExpectations]
 class AnalyseBulkEditRequestHandlerTest extends TestCase
 {
     use BulkEditSettingsTrait;

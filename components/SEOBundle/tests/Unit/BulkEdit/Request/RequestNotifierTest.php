@@ -24,7 +24,7 @@ class RequestNotifierTest extends TestCase
     #[DataProvider('provideMethods')]
     public function testNotificationStruct(string $status, string $type): void
     {
-        $request = $this->createMock(BulkEditRequest::class);
+        $request = $this->createStub(BulkEditRequest::class);
         $request->method('getId')->willReturn(12);
         $request->method('getAuthorId')->willReturn(42);
         $request->method('getStatus')->willReturn($status);
