@@ -21,6 +21,7 @@ use Doctrine\ORM\Mapping\UnderscoreNamingStrategy;
 use Doctrine\Persistence\Mapping\RuntimeReflectionService;
 use Novactive\Bundle\eZSEOBundle\Entity\BulkEditRequest;
 use Novactive\Bundle\eZSEOBundle\Entity\BulkEditRow;
+use Novactive\Bundle\eZSEOBundle\Entity\RedirectImportHistory;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -36,6 +37,7 @@ class BulkEditColumnNamingTest extends TestCase
     {
         yield 'request' => [BulkEditRequest::class];
         yield 'row' => [BulkEditRow::class];
+        yield 'redirect import history' => [RedirectImportHistory::class];
     }
 
     /**
