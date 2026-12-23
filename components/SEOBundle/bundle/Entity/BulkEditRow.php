@@ -61,7 +61,7 @@ class BulkEditRow
     /**
      * @var int|null
      *
-     * @ORM\Column(type="integer")
+     * @ORM\Column(name="id", type="integer")
      *
      * @ORM\Id
      *
@@ -81,77 +81,77 @@ class BulkEditRow
     /**
      * @var int
      *
-     * @ORM\Column(type="integer")
+     * @ORM\Column(name="line_number", type="integer")
      */
     protected $lineNumber;
 
     /**
      * @var string
      *
-     * @ORM\Column(type="string", length=2048)
+     * @ORM\Column(name="url", type="string", length=2048)
      */
     protected $url;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(type="string", nullable=true)
+     * @ORM\Column(name="siteaccess", type="string", nullable=true)
      */
     protected $siteaccess;
 
     /**
      * @var int|null
      *
-     * @ORM\Column(type="integer", nullable=true)
+     * @ORM\Column(name="content_id", type="integer", nullable=true)
      */
     protected $contentId;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(type="string", length=16, nullable=true)
+     * @ORM\Column(name="language_code", type="string", length=16, nullable=true)
      */
     protected $languageCode;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(type="string", nullable=true)
+     * @ORM\Column(name="content_name", type="string", nullable=true)
      */
     protected $contentName;
 
     /**
      * @var array<string, mixed>
      *
-     * @ORM\Column(type="json")
+     * @ORM\Column(name="new_values", type="json")
      */
     protected $newValues = [];
 
     /**
      * @var array<string, mixed>
      *
-     * @ORM\Column(type="json")
+     * @ORM\Column(name="old_values", type="json")
      */
     protected $oldValues = [];
 
     /**
      * @var string
      *
-     * @ORM\Column(type="string", length=16)
+     * @ORM\Column(name="status", type="string", length=16)
      */
     protected $status = self::STATUS_PENDING;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(type="text", nullable=true)
+     * @ORM\Column(name="reason", type="text", nullable=true)
      */
     protected $reason;
 
     /**
      * @var bool
      *
-     * @ORM\Column(type="boolean")
+     * @ORM\Column(name="changed_since_analysis", type="boolean")
      */
     protected $changedSinceAnalysis = false;
 

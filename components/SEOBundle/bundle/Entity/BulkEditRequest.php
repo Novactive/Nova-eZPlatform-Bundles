@@ -77,7 +77,7 @@ class BulkEditRequest
     /**
      * @var int|null
      *
-     * @ORM\Column(type="integer")
+     * @ORM\Column(name="id", type="integer")
      *
      * @ORM\Id
      *
@@ -88,91 +88,91 @@ class BulkEditRequest
     /**
      * @var int
      *
-     * @ORM\Column(type="integer")
+     * @ORM\Column(name="author_id", type="integer")
      */
     protected $authorId;
 
     /**
      * @var DateTime
      *
-     * @ORM\Column(type="datetime")
+     * @ORM\Column(name="created_at", type="datetime")
      */
     protected $createdAt;
 
     /**
      * @var DateTime
      *
-     * @ORM\Column(type="datetime")
+     * @ORM\Column(name="updated_at", type="datetime")
      */
     protected $updatedAt;
 
     /**
      * @var string
      *
-     * @ORM\Column(type="string")
+     * @ORM\Column(name="original_file_name", type="string")
      */
     protected $originalFileName;
 
     /**
      * @var string
      *
-     * @ORM\Column(type="string", length=32)
+     * @ORM\Column(name="status", type="string", length=32)
      */
     protected $status = self::STATUS_PENDING_ANALYSIS;
 
     /**
      * @var int
      *
-     * @ORM\Column(type="integer")
+     * @ORM\Column(name="total_rows", type="integer")
      */
     protected $totalRows = 0;
 
     /**
      * @var int
      *
-     * @ORM\Column(type="integer")
+     * @ORM\Column(name="matched_rows", type="integer")
      */
     protected $matchedRows = 0;
 
     /**
      * @var int
      *
-     * @ORM\Column(type="integer")
+     * @ORM\Column(name="error_rows", type="integer")
      */
     protected $errorRows = 0;
 
     /**
      * @var int
      *
-     * @ORM\Column(type="integer")
+     * @ORM\Column(name="applied_rows", type="integer")
      */
     protected $appliedRows = 0;
 
     /**
      * @var int
      *
-     * @ORM\Column(type="integer")
+     * @ORM\Column(name="unchanged_rows", type="integer")
      */
     protected $unchangedRows = 0;
 
     /**
      * @var int
      *
-     * @ORM\Column(type="integer")
+     * @ORM\Column(name="failed_rows", type="integer")
      */
     protected $failedRows = 0;
 
     /**
      * @var DateTime|null
      *
-     * @ORM\Column(type="datetime", nullable=true)
+     * @ORM\Column(name="expires_at", type="datetime", nullable=true)
      */
     protected $expiresAt;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(type="text", nullable=true)
+     * @ORM\Column(name="error_message", type="text", nullable=true)
      */
     protected $errorMessage;
 

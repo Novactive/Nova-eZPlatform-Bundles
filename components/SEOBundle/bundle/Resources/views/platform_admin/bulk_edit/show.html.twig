@@ -62,7 +62,7 @@
             {% endif %}
             {% if has_errors %}
                 <li class="ibexa-context-menu__item ibexa-adaptive-items__item">
-                    <a class="btn ibexa-btn ibexa-btn--secondary" href="{{ path('novaseo_bulk_edit_errors', {id: request.id}) }}">
+                    <a class="btn ibexa-btn ibexa-btn--secondary" href="{{ path('novaseo_bulk_edit_errors', {id: request.id}) }}" download>
                         <svg class="ibexa-icon ibexa-icon--small">
                             <use xlink:href="{{ ibexa_icon_path('download') }}"></use>
                         </svg>

@@ -35,7 +35,7 @@
     },
     "require-dev": {
         "ibexa/messenger": "^4.6",
-        "phpoffice/phpspreadsheet": "^5.12"
+        "phpoffice/phpspreadsheet": "^1.29"
     },
     "suggest": {
         "ibexa/messenger": "Optional: asynchronous processing for the bulk metadata edit feature (feature disabled without it)",
