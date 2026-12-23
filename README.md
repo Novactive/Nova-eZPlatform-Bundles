@@ -25,6 +25,8 @@ To help you contribute a Makefile is available to simplify the actions.
 
 Please comply with `make codeclean` and `make tests` before to push, your PR won't be merged otherwise.
 
+To run only the global tests, use `bin/test`; for a single bundle, `bin/test SEOBundle` (extra options go to PHPUnit). For bundle name autocomplete in bash or zsh, add `source /path/to/repository/bin/test-completion.sh` to your `~/.bashrc` or `~/.zshrc`.
+
 ## Managed Repositories
 
 | Bundles                                                                                                                                                                                                                                                                             | Compatibility                                                                     | Licence(s)                              |

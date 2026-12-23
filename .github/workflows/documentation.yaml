@@ -9,10 +9,10 @@ jobs:
         name: Generate the documentation
         runs-on: ubuntu-latest
         steps:
-            -   uses: actions/checkout@v2
+            -   uses: actions/checkout@v7
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@master
+                uses: shivammathur/setup-php@v2
                 with:
                     php-version: 7.4
                 id: php
@@ -23,7 +23,7 @@ jobs:
             -   name: Generate the HTML
                 run: bin/releaser doc
 
-            -   uses: actions/checkout@v2
+            -   uses: actions/checkout@v7
                 with:
                     ref: gh-pages
                     clean: false

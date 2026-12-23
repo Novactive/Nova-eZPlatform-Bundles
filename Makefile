@@ -102,11 +102,11 @@ installibexa: install ## Install Ibexa as the local project
 tests: ## Run the tests
 	@echo " ..:: Global Mono Repo Testing ::.."
 	@ddev exec -d /var/www/html "vendor/bin/bdi detect drivers -v"
-	@ddev exec -d /var/www/html "PANTHER_NO_HEADLESS=${SHOW_CHROME} APP_ENV=test $(PHP_BIN) ./vendor/bin/phpunit -c 'tests' 'tests' --exclude-group behat"
+	@SHOW_CHROME=${SHOW_CHROME} bin/test
 	@for COMPONENT in $(shell ls components); do \
     	if ddev exec -q -d /var/www/html "COMPONENT=$${COMPONENT} bin/ci-should test"; then \
     		echo " ..:: Testing $${COMPONENT} ::.."; \
-    		ddev exec -d /var/www/html "PANTHER_NO_HEADLESS=${SHOW_CHROME} APP_ENV=test $(PHP_BIN) ./vendor/bin/phpunit -c 'components/$${COMPONENT}/tests' 'components/$${COMPONENT}/tests' --exclude-group behat"; \
+    		SHOW_CHROME=${SHOW_CHROME} bin/test $${COMPONENT}; \
 		fi \
 	done
 
