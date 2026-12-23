@@ -58,7 +58,7 @@ services:
 
     Novactive\Bundle\eZSEOBundle\Controller\Admin\:
         resource: '../../Controller/Admin'
-        exclude: '../../Controller/Admin/BulkEditController'
+        exclude: '../../Controller/Admin/BulkEditController.php'
         parent: Ibexa\Contracts\AdminUi\Controller\Controller
         tags: ['controller.service_arguments']
 
