@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+#
+# Run the PHPUnit tests of one bundle, or the global tests when no bundle is given.
+
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+testable_bundles() {
+    local dir
+    for dir in components/*/tests; do
+        if has_tests "$dir"; then
+            basename "$(dirname "$dir")"
+        fi
+    done
+}
+
+has_tests() {
+    { [[ -f "$1/phpunit.xml" ]] || [[ -f "$1/phpunit.xml.dist" ]]; } &&
+        [[ -n "$(find "$1" -name '*Test.php' -print -quit)" ]]
+}
+
+usage() {
+    echo "Usage: bin/test [bundle] [phpunit options]"
+    echo "Without a bundle, the global tests are run."
+    echo
+    echo "Testable bundles:"
+    testable_bundles | sed 's/^/  /'
+}
+
+case "${1:-}" in
+    -h | --help)
+        usage
+        exit 0
+        ;;
+    --list)
+        testable_bundles
+        exit 0
+        ;;
+    "" | -*)
+        target="tests"
+        ;;
+    *)
+        bundle="${1%/}"
+        bundle="${bundle#components/}"
+        shift
+        target="components/${bundle}/tests"
+
+        if [[ ! -d "components/${bundle}" ]]; then
+            echo "Unknown bundle: ${bundle}" >&2
+            usage >&2
+            exit 1
+        fi
+        if ! has_tests "$target"; then
+            echo "No tests in bundle: ${bundle}" >&2
+            usage >&2
+            exit 1
+        fi
+        if ! grep -q '^test: *true' "components/${bundle}/ci-config.yaml" 2>/dev/null; then
+            echo "Note: ${bundle} tests are not enabled in CI (ci-config.yaml)." >&2
+        fi
+        ;;
+esac
+
+if [[ "${IS_DDEV_PROJECT:-}" != "true" ]] && command -v ddev >/dev/null; then
+    run=(ddev exec --raw -d /var/www/html --)
+else
+    run=()
+fi
+
+if [[ -z "$(ls -A drivers 2>/dev/null)" ]]; then
+    "${run[@]}" vendor/bin/bdi detect drivers
+fi
+
+exec "${run[@]}" env APP_ENV=test PANTHER_NO_HEADLESS="${SHOW_CHROME:-}" \
+    php ./vendor/bin/phpunit -c "$target" "$target" --exclude-group behat "$@"

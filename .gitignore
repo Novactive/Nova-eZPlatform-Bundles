@@ -10,3 +10,4 @@
 ./drivers
 ./.php-cs-fixer.cache
 .phpunit.result.cache
+.phpunit.cache

@@ -159,7 +159,7 @@ jobs:
                     for COMPONENT in `ls components`; do
                         if COMPONENT=${COMPONENT} bin/ci-should test; then
                             echo ::group::..:: ${COMPONENT} ::..
-                            DATABASE_URL=mysql://root@127.0.0.1:3306/ezplatform APP_ENV=test php ./vendor/bin/phpunit -c "components/${COMPONENT}/tests" "components/${COMPONENT}/tests" --exclude-group behat;
+                            DATABASE_URL=mysql://root@127.0.0.1:3306/ezplatform bin/test "${COMPONENT}"
                             echo ::endgroup::
                         fi
                     done
@@ -172,4 +172,4 @@ jobs:
                     cat var/log/prod*
             -   name: Global Mono Repo Testing
                 run: |
-                    DATABASE_URL=mysql://root@127.0.0.1:3306/ezplatform APP_ENV=test php ./vendor/bin/phpunit -c "tests" "tests" --exclude-group behat                    
+                    DATABASE_URL=mysql://root@127.0.0.1:3306/ezplatform bin/test                    
