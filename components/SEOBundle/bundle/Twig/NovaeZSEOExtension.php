@@ -23,6 +23,7 @@ use Ibexa\Core\Base\Exceptions\InvalidArgumentType;
 use Ibexa\Core\MVC\Symfony\Locale\LocaleConverterInterface as LocaleConverter;
 use Novactive\Bundle\eZSEOBundle\Core\CustomFallbackInterface;
 use Novactive\Bundle\eZSEOBundle\Core\FieldType\MetaFieldConverter\JsonLdValidator;
+use Novactive\Bundle\eZSEOBundle\Core\FieldType\MetaFieldConverter\SeoMetadataJsonLdFieldType;
 use Novactive\Bundle\eZSEOBundle\Core\FieldType\Metas\Value as MetasFieldValue;
 use Novactive\Bundle\eZSEOBundle\Core\Meta;
 use Novactive\Bundle\eZSEOBundle\Core\MetaNameSchema;
@@ -190,7 +191,12 @@ class NovaeZSEOExtension extends AbstractExtension implements GlobalsInterface
                     $metasFieldValue->metas[$metaName] = $meta;
                 }
 
-                /** @var Meta $meta */
+                /* @var Meta $meta */
+                // JSON-LD is rendered verbatim: the name schema resolver would truncate it and parse `<` and `|`.
+                if (SeoMetadataJsonLdFieldType::IDENTIFIER === $this->metasConfig->getFieldType($metaName)) {
+                    $meta->setFieldType(SeoMetadataJsonLdFieldType::IDENTIFIER);
+                    continue;
+                }
                 if ($meta->isEmpty()) {
                     $meta->setContent($metasConfig[$meta->getName()]['default_pattern']);
                     $fieldDefinition = $content->getContentType()->getFieldDefinition($fieldDefIdentifier);

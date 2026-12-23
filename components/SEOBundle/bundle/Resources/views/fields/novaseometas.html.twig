@@ -9,7 +9,7 @@
             {% if meta.content is not empty %}
                 {% set jsonld = meta.content|jsonld_novaseometas %}
                 {% if jsonld is not empty %}
-                    <script type="application/ld+json">{{ jsonld }}</script>
+                    <script type="application/ld+json">{{ jsonld|raw }}</script>
                 {% endif %}
             {% endif %}
         {% elseif meta.content is not empty %}
