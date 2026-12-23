@@ -72,6 +72,7 @@ post-install: wrap-bundles
 	@echo "..:: Do bundle specifics ::.."
 	cat components/SEOBundle/bundle/Resources/sql/schema.sql | ddev mysql
 	cat components/2FABundle/bundle/Resources/sql/schema.sql | ddev mysql
+	@ddev exec "$(CONSOLE) nova_ezseo:addnovaseometasfieldtype --identifier=article --no-interaction"
 
 # TO BE ADDED BACK WHEN COMPLIANT WITH 4.x
 #	@ddev exec "$(CONSOLE) novaezextra:contenttypes:create ../tests/vmcd.xlsx"

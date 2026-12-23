@@ -1,0 +1,57 @@
+{# Badge modifier of a request or row status #}
+{% macro status_class(status) %}
+    {%- if status in ['completed', 'applied'] -%}
+        success
+    {%- elseif status in ['failed', 'invalid', 'unmatched', 'duplicate'] -%}
+        danger
+    {%- elseif status in ['partially_failed', 'expired', 'cancelled'] -%}
+        warning
+    {%- elseif status in ['awaiting_confirmation', 'matched'] -%}
+        info
+    {%- else -%}
+        secondary
+    {%- endif -%}
+{% endmacro %}
+
+{# Icon of a request or row status, "stalled" included #}
+{% macro status_icon(status) %}
+    {%- set icons = {
+        pending_analysis: 'schedule',
+        analysing: 'spinner',
+        awaiting_confirmation: 'review',
+        queued: 'schedule',
+        processing: 'spinner',
+        completed: 'checkmark',
+        partially_failed: 'warning-triangle',
+        failed: 'warning-triangle',
+        cancelled: 'circle-close',
+        expired: 'history',
+        stalled: 'warning-triangle',
+        pending: 'schedule',
+        matched: 'link',
+        unmatched: 'help-alt',
+        invalid: 'warning-triangle',
+        duplicate: 'duplicate',
+        applied: 'checkmark',
+        unchanged: 'about-info',
+    } -%}
+    <svg class="ibexa-icon ibexa-icon--tiny-small me-1" style="fill: currentColor; vertical-align: -0.125em" aria-hidden="true">
+        <use xlink:href="{{ ibexa_icon_path(icons[status]|default('about-info')) }}"></use>
+    </svg>
+{%- endmacro %}
+
+{% macro status_badge(status, key_prefix) %}
+    {%- import _self as macros -%}
+    <span class="ibexa-badge ibexa-badge--{{ macros.status_class(status) }}">
+        {{- macros.status_icon(status) -}}
+        {{- (key_prefix ~ status)|trans({}, 'bulk_edit') -}}
+    </span>
+{% endmacro %}
+
+{% macro truncated(value, length, title_prefix = '', class = '') %}
+    {%- if value is not empty -%}
+        <span class="{{ class }}" title="{{ title_prefix }}{{ value }}">{{ value|length > length ? value|slice(0, length) ~ '…' : value }}</span>
+    {%- else -%}
+        <span class="text-muted">—</span>
+    {%- endif -%}
+{% endmacro %}

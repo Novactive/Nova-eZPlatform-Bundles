@@ -1,7 +1,8 @@
 menu.main_menu.header: 'SEO'
-menu.main_menu.list: 'URL De Redirection'
-menu.main_menu.import: 'Import Urls'
-menu.main_menu.history.import: "Historique Des Urls Importés"
+menu.main_menu.redirect: 'Redirection'
+menu.main_menu.list: 'URL de redirection'
+menu.main_menu.import: "Import d'URL"
+menu.main_menu.history.import: "Historique des URL importées"
 
 info:
     back: "Retour"
@@ -27,24 +28,24 @@ nova:
     create:
       title: "Créer une nouvelle URL de redirection"
       type: "Redirection 301"
-      source: "URL Alias Source :"
+      source: "Alias d'URL source :"
       destination: "Destination :"
-      info:  "L'URL a été créé"
+      info:  "L'URL a été créée"
       warnning: "Entrez le texte dans le champ pour créer un nouvel alias."
-      exists: "L'alias URL (URL) existe déjà en tant qu'URL source."
+      exists: "L'alias d'URL existe déjà en tant qu'URL source."
     delete:
       info: "Les alias sélectionnés ont été supprimés."
   import:
     root:
       menu:
-        label: "Import Urls"
+        label: "Import d'URL"
       form:
         label: "Fichier*:"
-        upload_file_message: "Glissez et déposez vos fichiers dans la fenêtre du navigateur ou téléchargez-les."
-        upload_file_button: "Upload file"
-        button: "import"
+        upload_file_message: "Glissez et déposez vos fichiers dans la fenêtre du navigateur ou envoyez-les."
+        upload_file_button: "Envoyer un fichier"
+        button: "Importer"
         error:
-          invalid_type: "type de fichier invalide"
+          invalid_type: "Type de fichier invalide"
           invalid_file: "Contenu du fichier invalide"
     list:
       menu:
@@ -54,8 +55,8 @@ nova:
         destination: "Destination"
         message: "Message"
         status: "Statut"
-        info: "L'URL a été créé"
-        exists: "L'alias URL (URL) existe déjà en tant qu'URL source."
+        info: "L'URL a été créée"
+        exists: "L'alias d'URL existe déjà en tant qu'URL source."
   history:
     list:
       menu:

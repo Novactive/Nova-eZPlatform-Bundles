@@ -1,0 +1,180 @@
+{% extends '@ibexadesign/ui/layout.html.twig' %}
+
+{% trans_default_domain 'bulk_edit' %}
+
+{% if form is not null %}
+    {% form_theme form '@ibexadesign/ui/form_fields.html.twig' %}
+{% endif %}
+
+{% block title %}{{ 'bulk_edit.page.list_title'|trans }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include '@ibexadesign/ui/breadcrumbs.html.twig' with { items: [
+        { value: 'bulk_edit.page.list_title'|trans },
+    ]} %}
+{% endblock %}
+
+{% block header %}
+    {% include '@ibexadesign/ui/page_title.html.twig' with {
+        title: 'bulk_edit.page.list_title'|trans,
+    } %}
+{% endblock %}
+
+{% block content %}
+    {% if form is not null %}
+        {% embed '@ibexadesign/ui/component/collapse.html.twig' with {
+            body_id: 'novaseo-bulk-edit-upload',
+            header_label: 'bulk_edit.upload.header'|trans,
+            is_expanded: is_expanded,
+            class: 'ibexa-collapse--heavy mb-4',
+            form: form,
+        } %}
+            {% trans_default_domain 'bulk_edit' %}
+
+            {% block body_content %}
+                <div class="p-3">
+                    {{ form_start(form) }}
+                    {{ form_errors(form) }}
+                    {{ form_row(form.file) }}
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        {% do form.submit.setRendered %}
+                        <button type="submit" name="{{ form.submit.vars.full_name }}" id="{{ form.submit.vars.id }}"
+                                class="btn ibexa-btn ibexa-btn--primary">
+                            <svg class="ibexa-icon ibexa-icon--small">
+                                <use xlink:href="{{ ibexa_icon_path('upload') }}"></use>
+                            </svg>
+                            <span class="ibexa-btn__label">{{ 'bulk_edit.upload.submit'|trans }}</span>
+                        </button>
+                        <a class="btn ibexa-btn ibexa-btn--secondary" href="{{ path('novaseo_bulk_edit_sample') }}">
+                            <svg class="ibexa-icon ibexa-icon--small">
+                                <use xlink:href="{{ ibexa_icon_path('download') }}"></use>
+                            </svg>
+                            <span class="ibexa-btn__label">{{ 'bulk_edit.upload.download_example'|trans }}</span>
+                        </a>
+                    </div>
+                    {{ form_end(form) }}
+                </div>
+            {% endblock %}
+        {% endembed %}
+    {% endif %}
+
+    <section class="container ibexa-container">
+        {% if stalled_ids is not empty %}
+            {% include '@ibexadesign/ui/component/alert/alert.html.twig' with {
+                type: 'warning',
+                title: 'bulk_edit.worker_hint'|trans,
+                class: 'mb-4',
+            } %}
+        {% endif %}
+
+        {% from '@NovaeZSEO/platform_admin/bulk_edit/_macros.html.twig' import status_badge, status_icon %}
+
+        {% set head_cols = [{ content: 'bulk_edit.list.column.date'|trans }] %}
+        {% if show_authors %}
+            {% set head_cols = head_cols|merge([{ content: 'bulk_edit.list.column.author'|trans }]) %}
+        {% endif %}
+        {% set head_cols = head_cols|merge([
+            { content: 'bulk_edit.list.column.file'|trans },
+            { content: 'bulk_edit.list.column.status'|trans },
+            { content: 'bulk_edit.list.column.counts'|trans, center_content: true },
+            { content: 'bulk_edit.list.column.errors'|trans, center_content: true },
+            { content: 'bulk_edit.list.column.progress'|trans },
+            {},
+        ]) %}
+
+        {% set body_rows = [] %}
+        {% for item in pager.currentPageResults %}
+            {% set cols = [{ content: item.createdAt|ibexa_full_datetime }] %}
+            {% if show_authors %}
+                {% set cols = cols|merge([{ content: novaseo_bulk_author(item.authorId) }]) %}
+            {% endif %}
+
+            {% set status_col %}
+                {{ status_badge(item.status, 'bulk_edit.status.') }}
+                {% if item.id in stalled_ids %}
+                    <span class="ibexa-badge ibexa-badge--warning">{{ status_icon('stalled') }}{{ 'bulk_edit.status.stalled'|trans }}</span>
+                {% endif %}
+            {% endset %}
+
+            {% set errors_col %}
+                {% if item.errorRows > 0 %}
+                    <span class="ibexa-badge ibexa-badge--danger">{{ item.errorRows }}</span>
+                {% else %}
+                    0
+                {% endif %}
+            {% endset %}
+
+            {% set progress_col %}
+                {% if item.status in ['queued', 'processing', 'completed', 'partially_failed', 'failed'] and item.matchedRows > 0 %}
+                    {% set done_rows = item.appliedRows + item.unchangedRows + item.failedRows %}
+                    {% set percent = min(100, (done_rows / item.matchedRows * 100)|round) %}
+                    {% set bar_class = {completed: 'bg-success', partially_failed: 'bg-warning', failed: 'bg-danger'}[item.status]|default('') %}
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="progress flex-grow-1" style="min-width: 6rem; height: 0.5rem" role="progressbar"
+                             aria-label="{{ 'bulk_edit.list.column.progress'|trans }}"
+                             aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ percent }}">
+                            <div class="progress-bar {{ bar_class }}" style="width: {{ percent }}%"></div>
+                        </div>
+                        <small class="text-nowrap">{{ done_rows }} / {{ item.matchedRows }}</small>
+                    </div>
+                {% else %}
+                    —
+                {% endif %}
+            {% endset %}
+
+            {% set action_col %}
+                <a class="btn ibexa-btn ibexa-btn--secondary ibexa-btn--small"
+                   href="{{ path('novaseo_bulk_edit_show', {id: item.id}) }}">
+                    <svg class="ibexa-icon ibexa-icon--small">
+                        <use xlink:href="{{ ibexa_icon_path('view') }}"></use>
+                    </svg>
+                    <span class="ibexa-btn__label">{{ 'bulk_edit.list.action.show'|trans }}</span>
+                </a>
+            {% endset %}
+
+            {% set cols = cols|merge([
+                { content: item.originalFileName },
+                { content: status_col, raw: true },
+                { content: item.totalRows, center_content: true },
+                { content: errors_col, raw: true, center_content: true },
+                { content: progress_col, raw: true },
+                { content: action_col, raw: true, has_action_btns: true },
+            ]) %}
+            {% set body_rows = body_rows|merge([{
+                cols: cols,
+                class: 'ibexa-table__row--selectable',
+                attr: { 'data-href': path('novaseo_bulk_edit_show', {id: item.id}) },
+            }]) %}
+        {% endfor %}
+
+        {% include '@ibexadesign/ui/component/table/table.html.twig' with {
+            headline: 'bulk_edit.menu.history'|trans,
+            head_cols: head_cols,
+            body_rows: body_rows,
+            empty_table_info_text: 'bulk_edit.list.empty'|trans,
+        } %}
+
+        {% if pager.haveToPaginate %}
+            {% include '@ibexadesign/ui/pagination.html.twig' with { pager: pager } %}
+        {% endif %}
+    </section>
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        {# the whole row opens the request; the "View" link stays for keyboard users #}
+        document.querySelectorAll('.ibexa-table__row[data-href]').forEach((row) => {
+            row.addEventListener('click', (event) => {
+                if (event.target.closest('a, button') || window.getSelection().toString()) {
+                    return;
+                }
+
+                if (event.ctrlKey || event.metaKey) {
+                    window.open(row.dataset.href, '_blank');
+                } else {
+                    window.location.assign(row.dataset.href);
+                }
+            });
+        });
+    </script>
+{% endblock %}

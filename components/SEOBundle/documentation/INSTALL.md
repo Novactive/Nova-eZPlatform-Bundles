@@ -59,3 +59,27 @@ Add a `#` at the beginning of the line
 ```
 #RewriteRule ^/robots\.txt - [L]
 ```
+
+### Optional: Bulk metadata edit
+
+Edit the SEO metas of many contents by uploading a spreadsheet. The feature is disabled unless both packages below
+are installed.
+
+1. Set up [Ibexa background tasks](https://doc.ibexa.co/en/4.6/infrastructure_and_maintenance/background_tasks/)
+   (`ibexa/messenger`: package, tables, transport and worker).
+
+   Do **not** set `EZPUBLISH_SITEACCESS` for the worker: URLs are resolved from their host.
+
+2. Require PhpSpreadsheet:
+
+```bash
+composer require phpoffice/phpspreadsheet:^5.12
+```
+
+3. Create the tables `novaseo_bulk_request` and `novaseo_bulk_row`. Apply only their `CREATE TABLE` statements from:
+
+```bash
+php bin/console doctrine:schema:update --dump-sql
+```
+
+See [USAGE.md](USAGE.md#bulk-metadata-edit) to use the feature.

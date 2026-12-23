@@ -28,6 +28,17 @@ exec("cd {$appRootDir} && composer config repositories.{$bundleName} '{\"type\":
 exec("cd {$appRootDir} && composer require {$bundleComposerName}:* --no-update");
 
 /**
+ * Composer ignores "require-dev" of non-root packages: propagate the bundle's dev requirements to the app.
+ * PHPUnit is skipped: the tests run with the mono repo's version, a second one in the app would conflict with it.
+ */
+$devRequirements = $bundleComposerJson['require-dev'] ?? [];
+unset($devRequirements['phpunit/phpunit']);
+foreach ($devRequirements as $package => $constraint) {
+    $requirement = escapeshellarg("{$package}:{$constraint}");
+    exec("cd {$appRootDir} && composer require --dev {$requirement} --no-update --no-interaction");
+}
+
+/**
  * Composer only reads "config" from the root package: propagate the bundle's ignored advisories to the app.
  */
 $ignoredAdvisories = $bundleComposerJson['config']['policy']['advisories']['ignore-id'] ?? [];

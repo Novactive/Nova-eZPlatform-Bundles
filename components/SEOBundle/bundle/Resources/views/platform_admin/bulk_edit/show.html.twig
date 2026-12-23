@@ -1,0 +1,256 @@
+{% extends '@ibexadesign/ui/layout.html.twig' %}
+
+{% trans_default_domain 'bulk_edit' %}
+
+{% set in_progress = request.status in ['queued', 'processing'] %}
+{% set done_rows = request.appliedRows + request.unchangedRows + request.failedRows %}
+{% set progress_percent = request.matchedRows > 0 ? min(100, (done_rows / request.matchedRows * 100)|round) : 0 %}
+
+{% block title %}{{ 'bulk_edit.page.show_title'|trans({'%id%': request.id}) }}{% endblock %}
+
+{% block breadcrumbs %}
+    {% include '@ibexadesign/ui/breadcrumbs.html.twig' with { items: [
+        { value: 'bulk_edit.page.list_title'|trans, url: path('novaseo_bulk_edit_list') },
+        { value: 'bulk_edit.page.show_title'|trans({'%id%': request.id}) },
+    ]} %}
+{% endblock %}
+
+{% from '@NovaeZSEO/platform_admin/bulk_edit/_macros.html.twig' import status_class, status_icon %}
+
+{% block header %}
+    {% set status_tag %}
+        {{- status_icon(request.status) -}}
+        {{- ('bulk_edit.status.' ~ request.status)|trans -}}
+    {% endset %}
+
+    {% include '@ibexadesign/ui/page_title.html.twig' with {
+        title: 'bulk_edit.page.show_title'|trans({'%id%': request.id}),
+        tag: status_tag,
+        tag_extra_classes: 'ibexa-badge--' ~ status_class(request.status),
+    } %}
+{% endblock %}
+
+{% block context_menu %}
+    {% set has_errors = (request.errorRows + request.failedRows) > 0 %}
+    {% if can_confirm or can_cancel or has_errors %}
+        {% set menu_items %}
+            {% if can_confirm %}
+                <li class="ibexa-context-menu__item ibexa-adaptive-items__item">
+                    <form method="post" action="{{ path('novaseo_bulk_edit_confirm', {id: request.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('novaseo_bulk_edit_confirm_' ~ request.id) }}">
+                        <button type="submit" class="btn ibexa-btn ibexa-btn--primary">
+                            <svg class="ibexa-icon ibexa-icon--small">
+                                <use xlink:href="{{ ibexa_icon_path('checkmark') }}"></use>
+                            </svg>
+                            <span class="ibexa-btn__label">{{ 'bulk_edit.confirm.confirm'|trans }}</span>
+                        </button>
+                    </form>
+                </li>
+            {% endif %}
+            {% if can_cancel %}
+                <li class="ibexa-context-menu__item ibexa-adaptive-items__item">
+                    <form method="post" action="{{ path('novaseo_bulk_edit_cancel', {id: request.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('novaseo_bulk_edit_cancel_' ~ request.id) }}">
+                        <button type="submit" class="btn ibexa-btn ibexa-btn--secondary">
+                            <svg class="ibexa-icon ibexa-icon--small">
+                                <use xlink:href="{{ ibexa_icon_path('discard') }}"></use>
+                            </svg>
+                            <span class="ibexa-btn__label">{{ 'bulk_edit.confirm.cancel'|trans }}</span>
+                        </button>
+                    </form>
+                </li>
+            {% endif %}
+            {% if has_errors %}
+                <li class="ibexa-context-menu__item ibexa-adaptive-items__item">
+                    <a class="btn ibexa-btn ibexa-btn--secondary" href="{{ path('novaseo_bulk_edit_errors', {id: request.id}) }}">
+                        <svg class="ibexa-icon ibexa-icon--small">
+                            <use xlink:href="{{ ibexa_icon_path('download') }}"></use>
+                        </svg>
+                        <span class="ibexa-btn__label">{{ 'bulk_edit.errors_download'|trans }}</span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endset %}
+
+        {{ include('@ibexadesign/ui/component/context_menu/context_menu.html.twig', {
+            menu_items: menu_items,
+        }) }}
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    {% from '@NovaeZSEO/platform_admin/bulk_edit/_macros.html.twig' import status_badge, truncated %}
+
+    <section class="container ibexa-container">
+        {% if stalled %}
+            {% include '@ibexadesign/ui/component/alert/alert.html.twig' with {
+                type: 'warning',
+                title: 'bulk_edit.worker_hint'|trans,
+                class: 'mb-3',
+            } %}
+        {% endif %}
+
+        {% if request.errorMessage %}
+            {% include '@ibexadesign/ui/component/alert/alert.html.twig' with {
+                type: 'error',
+                title: request.errorMessage|novaseo_bulk_reason,
+                class: 'mb-3',
+            } %}
+        {% endif %}
+
+        {% if can_confirm %}
+            {% include '@ibexadesign/ui/component/alert/alert.html.twig' with {
+                type: 'info',
+                title: 'bulk_edit.confirm.info'|trans,
+                class: 'mb-3',
+            } %}
+        {% endif %}
+
+        {% if in_progress %}
+            <div class="mb-3">
+                <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress_percent }}">
+                    <div class="progress-bar" style="width: {{ progress_percent }}%">{{ progress_percent }}%</div>
+                </div>
+                <small>{{ done_rows }} / {{ request.matchedRows }}</small>
+            </div>
+        {% endif %}
+
+        {% include '@ibexadesign/ui/component/details/details.html.twig' with {
+            items: [
+                { label: 'bulk_edit.list.column.file'|trans, content: request.originalFileName },
+                { label: 'bulk_edit.summary.author'|trans, content: novaseo_bulk_author(request.authorId) },
+                { label: 'bulk_edit.summary.total'|trans, content: request.totalRows },
+                { label: 'bulk_edit.summary.matched'|trans, content: request.matchedRows },
+                { label: 'bulk_edit.summary.errors'|trans, content: request.errorRows },
+                { label: 'bulk_edit.summary.applied'|trans, content: request.appliedRows },
+                { label: 'bulk_edit.summary.unchanged'|trans, content: request.unchangedRows },
+                { label: 'bulk_edit.summary.failed'|trans, content: request.failedRows },
+            ],
+        } %}
+
+        <div class="mt-4">
+            {% embed '@ibexadesign/ui/component/tab/tabs_header.html.twig' with {
+                hide_toggler: true,
+                request_id: request.id,
+                status_filter: status_filter,
+                row_statuses: row_statuses,
+            } %}
+                {% trans_default_domain 'bulk_edit' %}
+
+                {% block tabs_list %}
+                    {% for row_status in [null]|merge(row_statuses) %}
+                        {% set is_active = status_filter == row_status %}
+                        <li class="nav-item ibexa-tabs__tab ibexa-adaptive-items__item {{ is_active ? 'ibexa-tabs__tab--active' }}">
+                            <a class="nav-link ibexa-tabs__link {{ is_active ? 'active' }}"
+                               href="{{ path('novaseo_bulk_edit_show', row_status ? {id: request_id, status: row_status} : {id: request_id}) }}">
+                                {{ (row_status ? 'bulk_edit.row_status.' ~ row_status : 'bulk_edit.filter.all')|trans }}
+                            </a>
+                            {% include '@ibexadesign/ui/component/tab/tab_corner.html.twig' %}
+                        </li>
+                    {% endfor %}
+                {% endblock %}
+            {% endembed %}
+        </div>
+
+        {% set body_rows = [] %}
+        {% set modals = [] %}
+        {% for row in rows_pager.currentPageResults %}
+            {% set url_col %}{{ truncated(row.url, 60) }}{% endset %}
+            {% set status_col %}{{ status_badge(row.status, 'bulk_edit.row_status.') }}{% endset %}
+            {% set changes = novaseo_bulk_diff(row) %}
+            {% set modal_id = 'novaseo-bulk-row-' ~ row.id %}
+            {% set changes_col %}
+                {% if changes is not empty %}
+                    <button type="button" class="btn ibexa-btn ibexa-btn--secondary ibexa-btn--small"
+                            data-bs-toggle="modal" data-bs-target="#{{ modal_id }}">
+                        <svg class="ibexa-icon ibexa-icon--small">
+                            <use xlink:href="{{ ibexa_icon_path('view') }}"></use>
+                        </svg>
+                        <span class="ibexa-btn__label">{{ 'bulk_edit.show.view_changes'|trans({'%count%': changes|length}) }}</span>
+                    </button>
+                {% else %}
+                    —
+                {% endif %}
+            {% endset %}
+
+            {% if changes is not empty %}
+                {% set modal %}
+                    {% embed '@ibexadesign/ui/component/modal/modal.html.twig' with {
+                        id: modal_id,
+                        title: 'bulk_edit.show.changes_title'|trans({'%line%': row.lineNumber}),
+                        size: 'extra-large',
+                        changes: changes,
+                    } %}
+                        {% trans_default_domain 'bulk_edit' %}
+
+                        {% block body_content %}
+                            <table class="ibexa-table table" style="table-layout: fixed">
+                                <thead>
+                                    <tr class="ibexa-table__head-row">
+                                        <th class="ibexa-table__header-cell" style="width: 16%">{{ 'bulk_edit.show.column.meta'|trans }}</th>
+                                        <th class="ibexa-table__header-cell">{{ 'bulk_edit.confirm.old_value'|trans }}</th>
+                                        <th class="ibexa-table__header-cell">{{ 'bulk_edit.confirm.new_value'|trans }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for change in changes %}
+                                        <tr class="ibexa-table__row">
+                                            <td class="ibexa-table__cell"><strong>{{ change.meta }}</strong></td>
+                                            <td class="ibexa-table__cell text-break" style="white-space: pre-wrap">{{- change.old is not same as('') ? change.old : '—' -}}</td>
+                                            <td class="ibexa-table__cell text-break" style="white-space: pre-wrap">{{- change.new is not same as('') ? change.new : '—' -}}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% endblock %}
+                    {% endembed %}
+                {% endset %}
+                {% set modals = modals|merge([modal]) %}
+            {% endif %}
+
+            {% set content_col %}
+                {% if row.contentId %}
+                    <a href="{{ path('ibexa.content.view', {contentId: row.contentId}) }}">
+                        {{- row.contentName is not empty ? row.contentName : '#' ~ row.contentId -}}
+                    </a>
+                {% else %}
+                    {{- row.contentName is not empty ? row.contentName : '—' -}}
+                {% endif %}
+            {% endset %}
+
+            {% set body_rows = body_rows|merge([{ cols: [
+                { content: row.lineNumber },
+                { content: url_col, raw: true },
+                { content: content_col, raw: true },
+                { content: row.languageCode is not empty ? row.languageCode : '—' },
+                { content: row.siteaccess is not empty ? row.siteaccess : '—' },
+                { content: status_col, raw: true },
+                { content: changes_col, raw: true },
+                { content: row.reason|novaseo_bulk_reason },
+            ] }]) %}
+        {% endfor %}
+
+        {% include '@ibexadesign/ui/component/table/table.html.twig' with {
+            head_cols: [
+                { content: 'bulk_edit.show.column.line'|trans },
+                { content: 'bulk_edit.show.column.url'|trans },
+                { content: 'bulk_edit.show.column.content'|trans },
+                { content: 'bulk_edit.show.column.language'|trans },
+                { content: 'bulk_edit.show.column.siteaccess'|trans },
+                { content: 'bulk_edit.list.column.status'|trans },
+                { content: 'bulk_edit.show.column.changes'|trans },
+                { content: 'bulk_edit.show.column.reason'|trans },
+            ],
+            body_rows: body_rows,
+            empty_table_info_text: (status_filter ? 'bulk_edit.show.no_rows_for_status' : 'bulk_edit.confirm.no_changes')|trans,
+        } %}
+
+        {% for modal in modals %}
+            {{ modal }}
+        {% endfor %}
+
+        {% if rows_pager.haveToPaginate %}
+            {% include '@ibexadesign/ui/pagination.html.twig' with { pager: rows_pager } %}
+        {% endif %}
+    </section>
+{% endblock %}

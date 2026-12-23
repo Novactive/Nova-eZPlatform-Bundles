@@ -22,7 +22,7 @@ class JsonLdComputeMetasTest extends TestCase
     {
         $json = '{"@type":"Article","description":"<a|b> '.str_repeat('x', 500).'"}';
 
-        $metasConfig = $this->createMock(MetasConfig::class);
+        $metasConfig = $this->createStub(MetasConfig::class);
         $metasConfig->method('getAll')->willReturn(['jsonld' => ['type' => 'jsonld']]);
         $metasConfig->method('getFieldType')->willReturn('jsonld');
 
@@ -30,10 +30,10 @@ class JsonLdComputeMetasTest extends TestCase
         $nameSchema->expects(self::never())->method('resolveMeta');
 
         $extension = new NovaeZSEOExtension(
-            $this->createMock(Repository::class),
+            $this->createStub(Repository::class),
             $nameSchema,
-            $this->createMock(ConfigResolverInterface::class),
-            $this->createMock(LocaleConverterInterface::class),
+            $this->createStub(ConfigResolverInterface::class),
+            $this->createStub(LocaleConverterInterface::class),
             $metasConfig
         );
         $field = new Field([
@@ -41,7 +41,7 @@ class JsonLdComputeMetasTest extends TestCase
             'value' => new Value(['jsonld' => new Meta('jsonld', $json, 'jsonld')]),
         ]);
 
-        $extension->computeMetas($field, $this->createMock(Content::class));
+        $extension->computeMetas($field, $this->createStub(Content::class));
 
         self::assertSame($json, $field->value->metas['jsonld']->getContent());
     }

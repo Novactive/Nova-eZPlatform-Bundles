@@ -17,11 +17,11 @@ class JsonLdTwigFilterTest extends TestCase
     private function extension(): NovaeZSEOExtension
     {
         return new NovaeZSEOExtension(
-            $this->createMock(Repository::class),
-            $this->createMock(MetaNameSchema::class),
-            $this->createMock(ConfigResolverInterface::class),
-            $this->createMock(LocaleConverterInterface::class),
-            new MetasConfig($this->createMock(ConfigResolverInterface::class))
+            $this->createStub(Repository::class),
+            $this->createStub(MetaNameSchema::class),
+            $this->createStub(ConfigResolverInterface::class),
+            $this->createStub(LocaleConverterInterface::class),
+            new MetasConfig($this->createStub(ConfigResolverInterface::class))
         );
     }
 

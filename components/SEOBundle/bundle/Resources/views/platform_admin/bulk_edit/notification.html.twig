@@ -1,0 +1,21 @@
+{% extends template_to_extend %}
+
+{% trans_default_domain 'bulk_edit' %}
+
+{% block icon %}
+    <span class="type__icon">
+        <svg class="ibexa-icon ibexa-icon--{{ icon|default('about-info') }}">
+            <use xlink:href="{{ ibexa_icon_path(icon|default('about-info')) }}"></use>
+        </svg>
+    </span>
+{% endblock %}
+
+{% block notification_type %}
+    <span class="type__text">
+        {{ 'bulk_edit.menu.label'|trans }}
+    </span>
+{% endblock %}
+
+{% block message %}
+    <p title="{{ content|default('') }}" class="description__text">{{ content|default('') }}</p>
+{% endblock %}

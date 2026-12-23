@@ -16,14 +16,23 @@ use Ibexa\Bundle\Core\DependencyInjection\Security\PolicyProvider\YamlPolicyProv
 
 class PolicyProvider extends YamlPolicyProvider
 {
+    public function __construct(private bool $bulkEditEnabled = false)
+    {
+    }
+
     /**
      * Returns an array of files where the policy configuration lies.
      * Each file path MUST be absolute.
      */
     public function getFiles(): array
     {
-        return [
+        $files = [
             __DIR__.'/../../../Resources/config/policies.yaml',
         ];
+        if ($this->bulkEditEnabled) {
+            $files[] = __DIR__.'/../../../Resources/config/policies_bulk_edit.yaml';
+        }
+
+        return $files;
     }
 }

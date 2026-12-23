@@ -13,6 +13,7 @@
 namespace Novactive\Bundle\eZSEOBundle\DependencyInjection;
 
 use Ibexa\Bundle\Core\DependencyInjection\Configuration\SiteAccessAware\Configuration as SAConfiguration;
+use Symfony\Component\Config\Definition\Builder\NodeBuilder;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 
 class Configuration extends SAConfiguration
@@ -150,6 +151,32 @@ class Configuration extends SAConfiguration
                 ->prototype('scalar')->end()
             ->end();
 
+        $this->addBulkEditNode($systemNode);
+
         return $treeBuilder;
+    }
+
+    private function addBulkEditNode(NodeBuilder $systemNode): void
+    {
+        $systemNode
+            ->arrayNode('bulk_edit')
+                ->children()
+                    ->integerNode('max_rows')->min(1)->end()
+                    ->scalarNode('max_file_size')
+                        ->validate()
+                            ->ifTrue(
+                                static function ($value): bool {
+                                    return !is_string($value) || !preg_match('/^\d+([kmg]i?)?$/i', $value);
+                                }
+                            )
+                            ->thenInvalid('Invalid size %s, expected a Symfony-style size such as 512k, 10M or 1G.')
+                        ->end()
+                    ->end()
+                    ->integerNode('history_size')->min(1)->end()
+                    ->integerNode('expire_after_days')->min(1)->end()
+                    ->integerNode('batch_size')->min(1)->end()
+                    ->integerNode('stalled_after_minutes')->min(1)->end()
+                ->end()
+            ->end();
     }
 }

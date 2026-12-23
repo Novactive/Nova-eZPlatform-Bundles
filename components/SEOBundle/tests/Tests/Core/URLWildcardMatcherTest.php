@@ -14,7 +14,7 @@ class URLWildcardMatcherTest extends TestCase
 {
     private function matcher(array $wildcards): URLWildcardMatcher
     {
-        $service = $this->createMock(URLWildcardService::class);
+        $service = $this->createStub(URLWildcardService::class);
         $service->method('findUrlWildcards')->willReturn(new SearchResult(['items' => $wildcards]));
 
         return new URLWildcardMatcher($service);

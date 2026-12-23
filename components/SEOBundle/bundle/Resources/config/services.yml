@@ -12,6 +12,11 @@ services:
         bind:
             $entityManager: "@novaezeo.doctrine.entity_manager"
 
+    Novactive\Bundle\eZSEOBundle\Routing\BulkEditRouteLoader:
+        arguments:
+            $enabled: '%novaseo.bulk_edit.enabled%'
+        tags: [routing.loader]
+
     Novactive\Bundle\eZSEOBundle\Core\MetasConfig: ~
 
     Novactive\Bundle\eZSEOBundle\Core\FieldType\MetaFieldConverter\:
@@ -53,6 +58,7 @@ services:
 
     Novactive\Bundle\eZSEOBundle\Controller\Admin\:
         resource: '../../Controller/Admin'
+        exclude: '../../Controller/Admin/BulkEditController.php'
         parent: Ibexa\Contracts\AdminUi\Controller\Controller
         tags: ['controller.service_arguments']
 
