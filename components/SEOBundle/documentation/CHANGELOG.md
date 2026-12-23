@@ -2,13 +2,6 @@
 
 # <i class="fa fa-file"></i>Changelog
 
-## 7.1.0
-
-* Add the optional bulk metadata edit: upload an XLSX file in the back office to update the SEO metas of many
-  pages, matched by URL, with a confirmation step and background processing. Requires `ibexa/messenger` and
-  `phpoffice/phpspreadsheet`; disabled without them. New tables `novaseo_bulk_request` and `novaseo_bulk_row`
-  (see INSTALL), new `novaseobundle.bulk_edit` policies, new `bulk_edit` configuration node.
-
 ## 7.0.1
 
 * Fix siteaccess aware for multisite

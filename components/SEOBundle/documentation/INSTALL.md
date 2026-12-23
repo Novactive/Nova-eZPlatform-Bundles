@@ -73,7 +73,7 @@ are installed.
 2. Require PhpSpreadsheet:
 
 ```bash
-composer require phpoffice/phpspreadsheet:^5.12
+composer require "phpoffice/phpspreadsheet:^1.29"
 ```
 
 3. Create the tables `novaseo_bulk_request` and `novaseo_bulk_row`. Apply only their `CREATE TABLE` statements from:

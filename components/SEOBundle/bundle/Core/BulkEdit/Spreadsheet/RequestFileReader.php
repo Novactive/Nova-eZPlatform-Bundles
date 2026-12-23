@@ -93,7 +93,8 @@ class RequestFileReader
             {
             }
 
-            public function readCell(string $columnAddress, int $row, string $worksheetName = ''): bool
+            // parameters stay untyped: PhpSpreadsheet 1.x declares none, and omitting them is valid with 5.x
+            public function readCell($columnAddress, $row, $worksheetName = ''): bool
             {
                 return $row >= $this->start && $row <= $this->end;
             }

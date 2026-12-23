@@ -15,10 +15,12 @@ namespace Novactive\Bundle\eZSEOBundle\Tests\Unit\BulkEdit\Spreadsheet;
 use Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Spreadsheet\InvalidRequestFileException;
 use Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Spreadsheet\ParsedRow;
 use Novactive\Bundle\eZSEOBundle\Core\BulkEdit\Spreadsheet\RequestFileReader;
+use PhpOffice\PhpSpreadsheet\Reader\IReadFilter;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 
 /**
  * @SuppressWarnings(PHPMD.TooManyMethods)
@@ -293,5 +295,19 @@ class RequestFileReaderTest extends TestCase
         $rows = $this->rows($path);
         $this->assertCount(1, $rows);
         $this->assertNotSame('2', $rows[0]->values['title'] ?? null);
+    }
+
+    public function testReadFilterIsCompatibleWithPhpSpreadsheet1And5(): void
+    {
+        $filter = (new ReflectionMethod(RequestFileReader::class, 'createRowRangeFilter'))
+            ->invoke(new RequestFileReader(), 2, 3);
+
+        self::assertInstanceOf(IReadFilter::class, $filter);
+        self::assertFalse($filter->readCell('A', 1));
+        self::assertTrue($filter->readCell('A', 2, 'Metas'));
+        // 1.x declares untyped parameters: any parameter type here is a fatal error with it
+        foreach ((new ReflectionMethod($filter, 'readCell'))->getParameters() as $parameter) {
+            self::assertFalse($parameter->hasType(), $parameter->getName());
+        }
     }
 }
