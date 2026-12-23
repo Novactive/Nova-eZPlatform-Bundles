@@ -16,8 +16,8 @@ use Ibexa\AdminUi\FieldType\FieldDefinitionFormMapperInterface;
 use Ibexa\AdminUi\Form\Data\FieldDefinitionData;
 use Ibexa\Contracts\ContentForms\Data\Content\FieldData;
 use Ibexa\Contracts\ContentForms\FieldType\FieldValueFormMapperInterface;
-use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Novactive\Bundle\eZSEOBundle\Core\Meta;
+use Novactive\Bundle\eZSEOBundle\Core\MetasConfig;
 use Novactive\Bundle\eZSEOBundle\Form\Type\MetasFieldType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -26,14 +26,14 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class FormMapper implements FieldDefinitionFormMapperInterface, FieldValueFormMapperInterface
 {
-    protected ConfigResolverInterface $configResolver;
+    protected MetasConfig $metasConfig;
 
     /**
      * FormMapper constructor.
      */
-    public function __construct(ConfigResolverInterface $configResolver)
+    public function __construct(MetasConfig $metasConfig)
     {
-        $this->configResolver = $configResolver;
+        $this->metasConfig = $metasConfig;
     }
 
     /**
@@ -48,7 +48,7 @@ class FormMapper implements FieldDefinitionFormMapperInterface, FieldValueFormMa
      */
     public function mapFieldDefinitionForm(FormInterface $fieldDefinitionForm, FieldDefinitionData $data): void
     {
-        $metasConfig = $this->configResolver->getParameter('fieldtype_metas', 'nova_ezseo');
+        $metasConfig = $this->metasConfig->getAll();
 
         $aConfigurations = $data->fieldDefinition->fieldSettings['configuration'];
         foreach (array_keys($metasConfig) as $key) {
@@ -84,7 +84,7 @@ class FormMapper implements FieldDefinitionFormMapperInterface, FieldValueFormMa
         $fieldDefinition = $data->fieldDefinition;
         $formConfig = $fieldForm->getConfig();
 
-        $metasConfig = $this->configResolver->getParameter('fieldtype_metas', 'nova_ezseo');
+        $metasConfig = $this->metasConfig->getAll();
 
         $metasData = $data->value->metas;
         foreach ($metasConfig as $key => $meta) {

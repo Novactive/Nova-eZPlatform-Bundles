@@ -2,6 +2,7 @@
     <testsuites>
         <testsuite name="SEOBundle">
             <directory>./Tests/</directory>
+            <directory>./Unit/</directory>
         </testsuite>
     </testsuites>
 
